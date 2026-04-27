@@ -1,0 +1,237 @@
+---
+const blocks = [
+  {
+    key: 'mision',
+    icon: 'target',
+    label: 'Misión',
+    title: 'Por qué existimos',
+    text: 'Brindar servicios de aseguramiento de calidad de primer nivel, contribuyendo al éxito de nuestros clientes mediante procesos confiables, personal altamente calificado y un compromiso permanente con la excelencia.',
+    color: 'blue',
+  },
+  {
+    key: 'vision',
+    icon: 'eye',
+    label: 'Visión',
+    title: 'Hacia dónde vamos',
+    text: 'Ser la empresa líder en aseguramiento de calidad en México, reconocida por su excelencia operativa, innovación constante y el profundo impacto positivo que genera en cada cliente e industria con la que colaboramos.',
+    color: 'gold',
+  },
+  {
+    key: 'politica',
+    icon: 'shield',
+    label: 'Política de Calidad',
+    title: 'Nuestro compromiso',
+    text: 'Nos comprometemos a satisfacer plenamente los requisitos de nuestros clientes y a mejorar continuamente nuestro sistema de gestión de calidad bajo los principios y requisitos de la norma ISO 9001:2015.',
+    color: 'blue',
+  },
+];
+---
+
+<section id="mision-vision" class="section-py" aria-label="Misión, Visión y Política de Calidad">
+  <div class="container">
+
+    <!-- Heading -->
+    <div class="mv-head reveal" style="text-align:center; max-width:600px; margin:0 auto 4rem;">
+      <span class="section-tag">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+        Fundamentos
+      </span>
+      <h2 class="section-title">
+        El propósito que nos <span class="gradient-text">impulsa</span>
+      </h2>
+      <p class="section-desc" style="margin:0 auto;">
+        Nuestra misión, visión y política de calidad son la base sobre la que
+        construimos cada servicio y cada relación con nuestros clientes.
+      </p>
+    </div>
+
+    <!-- Blocks -->
+    <div class="mv-grid stagger-children">
+      {blocks.map((b) => (
+        <article class={`mv-card mv-card--${b.color}`} aria-labelledby={`mv-${b.key}`}>
+          <div class={`mv-icon mv-icon--${b.color}`} aria-hidden="true">
+            {b.icon === 'target' && (
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/>
+                <circle cx="12" cy="12" r="6"/>
+                <circle cx="12" cy="12" r="2"/>
+              </svg>
+            )}
+            {b.icon === 'eye' && (
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+            )}
+            {b.icon === 'shield' && (
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                <polyline points="9 12 11 14 15 10"/>
+              </svg>
+            )}
+          </div>
+
+          <div class={`mv-label mv-label--${b.color}`}>{b.label}</div>
+          <h3 id={`mv-${b.key}`} class="mv-title">{b.title}</h3>
+          <p class="mv-text">{b.text}</p>
+
+          <div class={`mv-accent mv-accent--${b.color}`} aria-hidden="true"></div>
+        </article>
+      ))}
+    </div>
+
+    <!-- ISO Banner -->
+    <div class="iso-banner reveal">
+      <div class="iso-logo" aria-label="Certificación ISO 9001:2015">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          <polyline points="9 12 11 14 15 10"/>
+        </svg>
+      </div>
+      <div class="iso-content">
+        <p class="iso-title">Certificados ISO 9001:2015</p>
+        <p class="iso-sub">Sistema de Gestión de Calidad auditado y certificado bajo estándares internacionales.</p>
+      </div>
+      <div class="iso-badge" aria-hidden="true">
+        <span class="iso-year">2015</span>
+        <span class="iso-std">ISO 9001</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .mv-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    margin-bottom: 2rem;
+  }
+  @media (min-width: 768px) {
+    .mv-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  .mv-card {
+    position: relative;
+    overflow: hidden;
+    padding: 2.25rem 2rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+    background: var(--bg-card-solid);
+    transition: var(--transition);
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .mv-card:hover { transform: translateY(-5px); }
+  .mv-card--blue:hover { box-shadow: var(--shadow-md), var(--shadow-glow); border-color: rgba(79,110,247,0.35); }
+  .mv-card--gold:hover { box-shadow: var(--shadow-md), var(--shadow-gold); border-color: rgba(245,158,11,0.35); }
+
+  .mv-icon {
+    width: 54px; height: 54px;
+    border-radius: var(--radius-sm);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 0.25rem;
+  }
+  .mv-icon--blue { background: rgba(79,110,247,0.12); color: var(--blue-light); }
+  .mv-icon--gold { background: rgba(245,158,11,0.12); color: var(--gold-light); }
+  [data-theme="light"] .mv-icon--blue { background: rgba(37,99,235,0.10); color: var(--blue); }
+  [data-theme="light"] .mv-icon--gold { background: rgba(217,119,6,0.10); color: var(--gold); }
+
+  .mv-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .mv-label--blue { color: var(--blue-light); }
+  .mv-label--gold { color: var(--gold-light); }
+  [data-theme="light"] .mv-label--blue { color: var(--blue); }
+  [data-theme="light"] .mv-label--gold { color: var(--gold); }
+
+  .mv-title {
+    font-size: 1.375rem;
+    font-weight: 800;
+  }
+  .mv-text {
+    font-size: 0.9375rem;
+    color: var(--text-secondary);
+    line-height: 1.75;
+    flex: 1;
+  }
+
+  .mv-accent {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.5s ease;
+  }
+  .mv-accent--blue { background: var(--gradient-blue); }
+  .mv-accent--gold { background: var(--gradient-gold); }
+  .mv-card:hover .mv-accent { transform: scaleX(1); }
+
+  /* ISO banner */
+  .iso-banner {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    padding: 1.75rem 2.25rem;
+    background: linear-gradient(135deg, rgba(79,110,247,0.07), rgba(245,158,11,0.04));
+    border: 1px solid rgba(79,110,247,0.18);
+    border-radius: var(--radius-md);
+  }
+  [data-theme="light"] .iso-banner {
+    background: linear-gradient(135deg, rgba(37,99,235,0.05), rgba(217,119,6,0.03));
+    border-color: rgba(37,99,235,0.15);
+  }
+  .iso-logo {
+    width: 64px; height: 64px;
+    border-radius: var(--radius-md);
+    background: rgba(79,110,247,0.12);
+    color: var(--blue-light);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    animation: pulse-glow 3s ease-in-out infinite;
+  }
+  [data-theme="light"] .iso-logo { background: rgba(37,99,235,0.10); color: var(--blue); }
+  .iso-content { flex: 1; min-width: 200px; }
+  .iso-title {
+    font-size: 1.125rem;
+    font-weight: 800;
+    margin-bottom: 0.25rem;
+  }
+  .iso-sub {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+  }
+  .iso-badge {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 70px; height: 70px;
+    border-radius: 50%;
+    border: 2px solid var(--blue);
+    flex-shrink: 0;
+  }
+  [data-theme="light"] .iso-badge { border-color: var(--blue); }
+  .iso-year {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+    letter-spacing: 0.05em;
+  }
+  .iso-std {
+    font-size: 0.875rem;
+    font-weight: 900;
+    color: var(--blue-light);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+  [data-theme="light"] .iso-std { color: var(--blue); }
+</style>

@@ -1,0 +1,1250 @@
+---
+import Layout from '../layouts/Layout.astro';
+import logoSrc from '../assets/Quality-BOLCA2.png';
+
+// Hero dot grid — generated at build time
+const heroGrid: { x: number; y: number; delay: number; highlight: boolean }[] = [];
+for (let y = 0; y < 8; y++) {
+  for (let x = 0; x < 14; x++) {
+    heroGrid.push({
+      x, y,
+      delay: parseFloat(((x * 0.08 + y * 0.12) % 3).toFixed(2)),
+      highlight: (x * 3 + y * 7) % 17 === 0,
+    });
+  }
+}
+
+// Client wordmarks for the marquee
+const clients = [
+  { n: 'Honda', s: 'ring' }, { n: 'Aptiv', s: 'arrow' }, { n: 'Edgewell', s: 'triangle' },
+  { n: 'Nissan', s: 'bar' }, { n: 'Bosch', s: 'hex' }, { n: 'Denso', s: 'dot' },
+  { n: 'Valeo', s: 'slash' }, { n: 'Magna', s: 'square' }, { n: 'Flex', s: 'arrow' },
+  { n: 'ZF', s: 'ring' }, { n: 'Lear', s: 'triangle' }, { n: 'Yazaki', s: 'hex' },
+];
+
+function shapeHTML(shape: string): string {
+  const s = 'display:inline-block;flex-shrink:0;';
+  switch (shape) {
+    case 'dot': return `<div style="${s}width:14px;height:14px;border-radius:999px;background:currentColor"></div>`;
+    case 'bar': return `<div style="${s}width:16px;height:4px;background:currentColor"></div>`;
+    case 'square': return `<div style="${s}width:14px;height:14px;background:currentColor"></div>`;
+    case 'triangle': return `<div style="${s}width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-bottom:12px solid currentColor"></div>`;
+    case 'ring': return `<div style="${s}width:14px;height:14px;border-radius:999px;border:3px solid currentColor"></div>`;
+    case 'slash': return `<div style="${s}width:18px;height:3px;background:currentColor;transform:rotate(-30deg)"></div>`;
+    case 'hex': return `<svg width="16" height="14" viewBox="0 0 16 14" style="flex-shrink:0"><polygon points="4,0 12,0 16,7 12,14 4,14 0,7" fill="currentColor"/></svg>`;
+    case 'arrow': return `<svg width="16" height="12" viewBox="0 0 16 12" style="flex-shrink:0"><path d="M0 6 L10 6 M6 2 L10 6 L6 10" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+    default: return '';
+  }
+}
+
+const teamColors = ['#E0ECFF', '#DCF0F8', '#E6ECF5', '#E0E8F2'];
+const teamInitials = ['DG', 'OP', 'QA', 'RH'];
+
+const MX_PATH = "M 180 180 L 210 172 L 246 164 L 284 160 L 320 156 L 352 154 L 384 150 L 416 144 L 446 136 L 474 128 L 496 124 L 516 128 L 522 144 L 526 162 L 528 180 L 532 198 L 538 216 L 548 232 L 560 246 L 572 258 L 584 270 L 596 282 L 608 294 L 620 304 L 632 314 L 642 324 L 648 336 L 652 348 L 656 360 L 660 372 L 664 384 L 668 396 L 674 406 L 684 412 L 696 416 L 710 420 L 726 424 L 742 430 L 756 436 L 768 442 L 778 448 L 788 454 L 796 460 L 804 462 L 812 458 L 820 450 L 828 440 L 836 428 L 844 414 L 852 398 L 860 386 L 870 380 L 880 380 L 888 384 L 892 394 L 894 406 L 896 420 L 898 436 L 902 450 L 908 458 L 916 454 L 920 442 L 918 428 L 912 416 L 910 404 L 916 396 L 926 396 L 936 404 L 942 416 L 944 432 L 940 446 L 930 456 L 918 464 L 904 468 L 890 468 L 876 464 L 864 456 L 850 450 L 836 448 L 824 450 L 814 456 L 804 466 L 794 478 L 784 488 L 772 496 L 758 502 L 742 506 L 726 506 L 710 504 L 694 500 L 678 494 L 662 484 L 648 472 L 634 458 L 622 442 L 610 426 L 598 410 L 586 396 L 572 386 L 556 380 L 538 380 L 520 384 L 504 392 L 490 402 L 478 412 L 468 420 L 456 424 L 442 426 L 428 422 L 414 414 L 402 404 L 388 398 L 372 396 L 356 398 L 340 400 L 324 400 L 308 394 L 294 384 L 284 370 L 278 354 L 278 336 L 282 320 L 286 304 L 286 288 L 282 274 L 274 264 L 264 258 L 252 256 L 240 258 L 228 262 L 216 268 L 206 276 L 198 284 L 190 288 L 182 286 L 176 278 L 174 268 L 176 254 L 178 238 L 178 222 L 178 204 L 178 188 Z M 78 228 L 82 240 L 98 248 L 108 262 L 118 282 L 126 296 L 138 308 L 150 322 L 158 338 L 160 354 L 152 360 L 148 348 L 138 340 L 128 336 L 118 326 L 108 318 L 98 308 L 88 292 L 82 278 L 76 262 L 74 246 Z";
+---
+
+<Layout title="Quality Bolca — Aseguramiento de calidad industrial">
+
+<!-- ========== NAV ========== -->
+<nav class="nav" id="qb-nav">
+  <div class="nav__inner">
+    <a href="#top" class="nav__logo">
+      <img src={logoSrc.src} alt="Quality Bolca" class="nav__logo-img" />
+    </a>
+    <div class="nav__links">
+      <a href="#services" class="nav__link" data-t="nav.services">Servicios</a>
+      <a href="#industries" class="nav__link" data-t="nav.industries">Industrias</a>
+      <a href="#process" class="nav__link" data-t="nav.process">Proceso</a>
+      <a href="#clients" class="nav__link" data-t="nav.clients">Clientes</a>
+      <a href="#about" class="nav__link" data-t="nav.about">Nosotros</a>
+    </div>
+    <div class="nav__right">
+      <div class="lang-toggle" role="tablist">
+        <button class="active" data-lang="es" role="tab">ES</button>
+        <button data-lang="en" role="tab">EN</button>
+      </div>
+      <a href="#contact" class="btn btn--primary btn--sm" id="nav-cta">
+        <span data-t="cta.sales">Contactar a ventas</span>
+        <svg width="14" height="14" viewBox="0 0 14 14"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </div>
+</nav>
+
+<!-- ========== HERO ========== -->
+<section id="top" class="hero">
+  <div class="hero__bg" aria-hidden="true">
+    <div class="hero__gridwrap">
+      {heroGrid.map((g) => (
+        <div
+          class={`hero__dot${g.highlight ? ' hero__dot--hl' : ''}`}
+          style={`left:${((g.x + 0.5) * (100 / 14)).toFixed(2)}%;top:${((g.y + 0.5) * (100 / 8)).toFixed(2)}%;animation-delay:${g.delay}s`}
+        />
+      ))}
+    </div>
+    <div class="hero__glow" id="hero-glow"></div>
+  </div>
+
+  <div class="hero__inner">
+    <div class="hero__eyebrow">
+      <span class="pulse-dot"></span>
+      <span data-t="hero.eyebrow">Aseguramiento de calidad</span>
+    </div>
+    <h1 class="hero__title">
+      <span class="hero__line hero__line--1" data-t="hero.title1">Calidad sin</span>
+      <span class="hero__line hero__line--2"><span class="hero__word-accent" data-t="hero.title2">compromisos.</span></span>
+      <span class="hero__line hero__line--3" data-t="hero.title3">Precisión que tus clientes pueden sentir.</span>
+    </h1>
+    <p class="hero__sub" data-t="hero.sub">Servicios de inspección, sorting y retrabajo para la industria automotriz y manufacturera más exigente del mundo.</p>
+    <div class="hero__ctas">
+      <a href="#contact" class="btn btn--primary btn--lg">
+        <span data-t="cta.sales">Contactar a ventas</span>
+        <svg width="16" height="16" viewBox="0 0 14 14"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a href="#services" class="btn btn--ghost btn--lg" data-t="cta.explore">Explorar servicios</a>
+    </div>
+    <div class="hero__badges">
+      <div class="hero__badge" style="animation-delay:.6s">
+        <div class="hero__badge-dot" style="background:#10B981"></div>
+        <div>
+          <div class="hero__badge-t">ISO 9001:2015</div>
+          <div class="hero__badge-s" data-t="hero.badge1">Certificados</div>
+        </div>
+      </div>
+      <div class="hero__badge" style="animation-delay:.9s">
+        <div class="hero__badge-dot" style="background:#0066FF"></div>
+        <div>
+          <div class="hero__badge-t">24/7</div>
+          <div class="hero__badge-s" data-t="hero.badge2">Respuesta rápida</div>
+        </div>
+      </div>
+      <div class="hero__badge" style="animation-delay:1.2s">
+        <div class="hero__badge-dot" style="background:#F59E0B"></div>
+        <div>
+          <div class="hero__badge-t">&lt; 2 h</div>
+          <div class="hero__badge-s" data-t="hero.badge3">Despliegue</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <a href="#clients" class="hero__scroll" aria-label="scroll">
+    <span data-t="hero.scroll">Descubre cómo trabajamos</span>
+    <svg width="10" height="18" viewBox="0 0 10 18"><path d="M5 2 L5 14 M2 11 L5 14 L8 11" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </a>
+</section>
+
+<!-- ========== MARQUEE ========== -->
+<section id="clients" class="marquee-section">
+  <div class="marquee-section__label">
+    <span class="marquee-section__line"></span>
+    <span data-t="marquee">Confían en nosotros</span>
+    <span class="marquee-section__line"></span>
+  </div>
+  <div class="marquee">
+    <div class="marquee__track">
+      {[...clients, ...clients].map((c) => (
+        <div class="marquee__item">
+          <div class="client-word">
+            <span set:html={shapeHTML(c.s)} />
+            <span class="client-word__name">{c.n}</span>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- ========== STATS ========== -->
+<section class="stats" id="stats-section">
+  <div class="container">
+    <div class="stats__head">
+      <h2 class="section-title" data-t="stats.title">Números que hablan por nosotros</h2>
+      <p class="section-sub" data-t="stats.sub">Más de una década protegiendo la cadena de suministro de los OEM y Tier-1 más importantes.</p>
+    </div>
+    <div class="stats__grid" id="stats-grid">
+      <!-- Rendered by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ========== SERVICES ========== -->
+<section id="services" class="services">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow"><span class="eyebrow__dot"></span><span data-t="services.eyebrow">Servicios</span></div>
+      <h2 class="section-title">
+        <span data-t="services.title">Una operación de calidad</span><br>
+        <span class="accent-text" data-t="services.title2">end-to-end.</span>
+      </h2>
+      <p class="section-sub" data-t="services.sub">Desplegamos equipos certificados directamente en tu planta o en las de tus proveedores. Rápido, trazable y sin fricción.</p>
+    </div>
+    <div class="services__split">
+      <div class="services__list" id="services-list"><!-- Rendered by JS --></div>
+      <div class="services__visual">
+        <div class="services__visual-inner">
+          <div class="svc-visual-head">
+            <span class="svc-visual-id" id="svc-vis-id">01</span>
+            <span class="svc-visual-name" id="svc-vis-name">Inspección de calidad</span>
+            <div class="svc-visual-dots">
+              <span class="dot" style="background:#EF4444"></span>
+              <span class="dot" style="background:#F59E0B"></span>
+              <span class="dot" style="background:#10B981"></span>
+            </div>
+          </div>
+          <!-- SVG Panel 0: Dimensional inspection -->
+          <div class="svc-panel active" id="svc-panel-0">
+            <svg viewBox="0 0 400 260" class="svc-visual">
+              <defs>
+                <pattern id="vg1" width="20" height="20" patternUnits="userSpaceOnUse">
+                  <path d="M20 0 L0 0 L0 20" fill="none" stroke="#E5EAF2" stroke-width="1"/>
+                </pattern>
+              </defs>
+              <rect width="400" height="260" fill="url(#vg1)"/>
+              <rect x="100" y="80" width="200" height="100" rx="6" fill="none" stroke="#0066FF" stroke-width="2"/>
+              <line x1="100" y1="60" x2="300" y2="60" stroke="#0A0E1A" stroke-width="1"/>
+              <line x1="100" y1="55" x2="100" y2="65" stroke="#0A0E1A" stroke-width="1"/>
+              <line x1="300" y1="55" x2="300" y2="65" stroke="#0A0E1A" stroke-width="1"/>
+              <text x="200" y="52" text-anchor="middle" font-size="11" font-family="JetBrains Mono" fill="#0A0E1A">200.00 mm</text>
+              <line x1="320" y1="80" x2="320" y2="180" stroke="#0A0E1A" stroke-width="1"/>
+              <text x="334" y="134" font-size="11" font-family="JetBrains Mono" fill="#0A0E1A">100.0</text>
+              <circle cx="200" cy="130" r="4" fill="#0066FF"/>
+              <circle cx="200" cy="130" r="12" fill="none" stroke="#0066FF" stroke-width="1" opacity="0.4">
+                <animate attributeName="r" values="4;18;4" dur="2.4s" repeatCount="indefinite"/>
+                <animate attributeName="opacity" values="0.6;0;0.6" dur="2.4s" repeatCount="indefinite"/>
+              </circle>
+            </svg>
+          </div>
+          <!-- SVG Panel 1: Sorting lanes -->
+          <div class="svc-panel" id="svc-panel-1">
+            <svg viewBox="0 0 400 260" class="svc-visual">
+              <rect width="400" height="260" fill="#FAFBFC"/>
+              <rect x="20" y="60" width="360" height="36" fill="#F0F3F7"/>
+              <rect x="20" y="112" width="360" height="36" fill="#F0F3F7"/>
+              <rect x="20" y="164" width="360" height="36" fill="#F0F3F7"/>
+              <text x="20" y="50" font-size="10" font-family="JetBrains Mono" fill="#8A94A6">LANE A · OK</text>
+              <text x="20" y="152" font-size="10" font-family="JetBrains Mono" fill="#8A94A6">LANE B · REVIEW</text>
+              <text x="20" y="202" font-size="10" font-family="JetBrains Mono" fill="#8A94A6">LANE C · REWORK</text>
+              <path id="lane-a" d="M20 78 L380 78" fill="none"/>
+              <path id="lane-b" d="M20 130 L380 130" fill="none"/>
+              <path id="lane-c" d="M20 182 L380 182" fill="none"/>
+              {[0,1,2,3,4].map(i => (
+                <circle r="8" fill="#10B981">
+                  <animateMotion dur={`${6+i}s`} repeatCount="indefinite" begin={`${-i}s`}><mpath href="#lane-a"/></animateMotion>
+                </circle>
+              ))}
+              {[0,1,2,3].map(i => (
+                <rect x="-6" y="-6" width="12" height="12" fill="#F59E0B">
+                  <animateMotion dur={`${7+i}s`} repeatCount="indefinite" begin={`${-i*1.2}s`}><mpath href="#lane-b"/></animateMotion>
+                </rect>
+              ))}
+              {[0,1,2].map(i => (
+                <polygon points="0,-7 7,5 -7,5" fill="#EF4444">
+                  <animateMotion dur={`${8+i}s`} repeatCount="indefinite" begin={`${-i*1.4}s`}><mpath href="#lane-c"/></animateMotion>
+                </polygon>
+              ))}
+            </svg>
+          </div>
+          <!-- SVG Panel 2: Rework before/after -->
+          <div class="svc-panel" id="svc-panel-2">
+            <svg viewBox="0 0 400 260" class="svc-visual">
+              <rect width="400" height="260" fill="#FAFBFC"/>
+              <text x="90" y="50" text-anchor="middle" font-size="10" font-family="JetBrains Mono" fill="#8A94A6">BEFORE</text>
+              <text x="310" y="50" text-anchor="middle" font-size="10" font-family="JetBrains Mono" fill="#8A94A6">AFTER</text>
+              <g transform="translate(40 70)">
+                <rect width="100" height="120" rx="4" fill="none" stroke="#EF4444" stroke-width="1.5"/>
+                <path d="M10 40 L30 60 L50 30" stroke="#EF4444" stroke-width="2" fill="none"/>
+                <circle cx="70" cy="80" r="10" fill="none" stroke="#EF4444" stroke-width="2"/>
+                <line x1="20" y1="100" x2="80" y2="100" stroke="#EF4444" stroke-width="2"/>
+              </g>
+              <g transform="translate(260 70)">
+                <rect width="100" height="120" rx="4" fill="none" stroke="#10B981" stroke-width="1.5"/>
+                <path d="M20 60 L45 85 L85 45" stroke="#10B981" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                  <animate attributeName="stroke-dasharray" values="0 200;200 0" dur="2s" repeatCount="indefinite"/>
+                </path>
+              </g>
+              <path d="M150 130 L250 130 M240 122 L250 130 L240 138" stroke="#0066FF" stroke-width="2" fill="none" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <!-- SVG Panel 3: Visual inspection magnifier -->
+          <div class="svc-panel" id="svc-panel-3">
+            <svg viewBox="0 0 400 260" class="svc-visual">
+              <rect width="400" height="260" fill="#FAFBFC"/>
+              {Array.from({length: 28}).map((_, i) => {
+                const x = 40 + (i % 7) * 45;
+                const y = 50 + Math.floor(i / 7) * 45;
+                const bad = i === 11;
+                return <rect x={x} y={y} width="30" height="30" rx="4" fill={bad ? '#EF4444' : '#E5EAF2'}/>;
+              })}
+              <g style="animation: scan 4s ease-in-out infinite">
+                <circle cx="0" cy="0" r="38" fill="none" stroke="#0066FF" stroke-width="2.5"/>
+                <circle cx="0" cy="0" r="34" fill="rgba(0,102,255,0.06)"/>
+                <line x1="27" y1="27" x2="50" y2="50" stroke="#0066FF" stroke-width="5" stroke-linecap="round"/>
+              </g>
+            </svg>
+          </div>
+          <div class="svc-visual-foot">
+            <span><span class="pulse-dot"></span><span id="svc-live-label">En vivo</span></span>
+            <span class="mono" id="svc-foot-label">inspección.01</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== INDUSTRIES ========== -->
+<section id="industries" class="industries">
+  <div class="container">
+    <div class="section-head section-head--split">
+      <div class="eyebrow"><span class="eyebrow__dot"></span><span data-t="industries.eyebrow">Industrias</span></div>
+      <h2 class="section-title" data-t="industries.title">Sectores donde entregamos.</h2>
+    </div>
+    <div class="industries__grid" id="industries-grid"><!-- Rendered by JS --></div>
+  </div>
+</section>
+
+<!-- ========== PROCESS ========== -->
+<section id="process" class="process">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow"><span class="eyebrow__dot"></span><span data-t="process.eyebrow">Proceso</span></div>
+      <h2 class="section-title">
+        <span data-t="process.title">De la llamada a la línea en</span><br>
+        <span class="accent-text" data-t="process.title2">menos de 2 horas.</span>
+      </h2>
+      <p class="section-sub" data-t="process.sub">Un proceso refinado después de miles de despliegues. Estandarizado, trazable y comunicado en tiempo real.</p>
+    </div>
+    <div class="process__timeline" id="process-timeline">
+      <div class="process__rail"><div class="process__rail-fill" id="process-rail-fill"></div></div>
+      <div id="process-steps"><!-- Rendered by JS --></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CERTIFICATIONS ========== -->
+<section class="certs" id="certs-section">
+  <div class="container">
+    <div class="certs__inner">
+      <div class="certs__head">
+        <div class="eyebrow eyebrow--light"><span class="eyebrow__dot"></span><span data-t="certs.eyebrow">Certificaciones</span></div>
+        <h2 class="section-title section-title--light" data-t="certs.title">Estándares que respaldan cada inspección.</h2>
+      </div>
+      <div class="certs__grid" id="certs-grid"><!-- Rendered by JS --></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CASE STUDIES ========== -->
+<section class="cases" id="cases-section">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow"><span class="eyebrow__dot"></span><span data-t="cases.eyebrow">Casos de éxito</span></div>
+      <h2 class="section-title" data-t="cases.title">Resultados en planta.</h2>
+    </div>
+    <div class="cases__grid" id="cases-grid"><!-- Rendered by JS --></div>
+  </div>
+</section>
+
+<!-- ========== LOCATIONS ========== -->
+<section class="locations" id="locations-section">
+  <div class="container">
+    <div class="locations__grid">
+      <div class="locations__copy">
+        <div class="eyebrow"><span class="eyebrow__dot"></span><span data-t="locations.eyebrow">Cobertura</span></div>
+        <h2 class="section-title" data-t="locations.title">Donde estés, llegamos.</h2>
+        <p class="section-sub" data-t="locations.sub">Operaciones activas en los principales corredores industriales de México con despliegue cross-border a EE.UU.</p>
+        <div class="locations__list" id="locations-list"><!-- Rendered by JS --></div>
+      </div>
+      <div class="locations__map">
+        <div class="map-label--country">MÉXICO</div>
+        <div id="mexico-map"></div>
+        <div class="map-legend">
+          <div><span class="map-legend__dot map-legend__dot--hq"></span><span id="map-hq-label">Matriz</span></div>
+          <div><span class="map-legend__dot"></span> Hub</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== TEAM ========== -->
+<section id="about" class="team">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow"><span class="eyebrow__dot"></span><span data-t="team.eyebrow">Liderazgo</span></div>
+      <h2 class="section-title" data-t="team.title">El equipo detrás de cada despliegue.</h2>
+    </div>
+    <div class="team__grid" id="team-grid">
+      {[0,1,2,3].map((i) => (
+        <div class="tm" data-obs="team">
+          <div class="tm__portrait">
+            <div class="tm__portrait-bg" style={`background: linear-gradient(135deg, ${teamColors[i]} 0%, #F5F7FB 100%)`}>
+              <div class="tm__mono">{teamInitials[i]}</div>
+              <img
+                src={`/team/${i+1}.jpg`}
+                alt=""
+                class="tm__photo"
+                onerror="this.style.display='none'"
+              />
+            </div>
+          </div>
+          <div class="tm__name" data-t={`team.members.${i}.name`}>{['Dirección General','Operaciones','Calidad','Talento'][i]}</div>
+          <div class="tm__role" data-t={`team.members.${i}.role`}>{['Estrategia y relaciones OEM','Despliegue y supervisión en campo','Ingeniería de calidad y 8D','Reclutamiento y capacitación técnica'][i]}</div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- ========== CONTACT ========== -->
+<section id="contact" class="contact">
+  <div class="container">
+    <div class="contact__grid">
+      <div class="contact__copy">
+        <div class="eyebrow"><span class="eyebrow__dot"></span><span data-t="contact.eyebrow">Contacto</span></div>
+        <h2 class="section-title section-title--light" data-t="contact.title">Hablemos de tu operación.</h2>
+        <p class="section-sub section-sub--light" data-t="contact.sub">Nuestro equipo de ventas responde en menos de 24 horas hábiles. Para contenciones urgentes, llámanos directo — estamos 24/7.</p>
+        <div class="contact__direct">
+          <div class="contact__direct-row">
+            <div class="contact__direct-label" data-t="contact.direct.phone">Línea directa 24/7</div>
+            <a href="tel:+524499139955" class="contact__direct-val">(449) 913 9955</a>
+          </div>
+          <div class="contact__direct-row">
+            <div class="contact__direct-label" data-t="contact.direct.email">Ventas</div>
+            <a href="mailto:info.ags@qualitybolca.com" class="contact__direct-val">info.ags@qualitybolca.com</a>
+          </div>
+          <div class="contact__direct-row">
+            <div class="contact__direct-label" data-t="contact.direct.whatsapp">WhatsApp</div>
+            <a href="https://wa.me/524499139955" target="_blank" rel="noopener" class="contact__direct-val contact__direct-val--wa">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:middle;margin-right:6px"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+              (449) 913 9955
+            </a>
+          </div>
+        </div>
+        <div class="contact__live">
+          <span class="pulse-dot pulse-dot--green"></span>
+          <span id="ops-live-label">Operaciones 24/7 activas</span>
+        </div>
+      </div>
+      <div class="contact__form" id="contact-form-wrap">
+        <div class="contact__sent" id="contact-sent">
+          <div class="contact__check">
+            <svg viewBox="0 0 48 48" width="48" height="48"><circle cx="24" cy="24" r="22" fill="none" stroke="#10B981" stroke-width="2"/><path d="M14 24 L22 32 L34 18" stroke="#10B981" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="contact__sent-t" id="sent-title">¡Solicitud enviada!</div>
+          <div class="contact__sent-s" id="sent-sub">Te contactaremos en breve.</div>
+        </div>
+        <form id="contact-form" onsubmit="return false">
+          <div class="form-row form-row--2">
+            <label class="field">
+              <span data-t="contact.form.name">Nombre</span>
+              <input type="text" name="name" required/>
+            </label>
+            <label class="field">
+              <span data-t="contact.form.company">Empresa</span>
+              <input type="text" name="company" required/>
+            </label>
+          </div>
+          <div class="form-row form-row--2">
+            <label class="field">
+              <span data-t="contact.form.email">Correo corporativo</span>
+              <input type="email" name="email" required/>
+            </label>
+            <label class="field">
+              <span data-t="contact.form.phone">Teléfono</span>
+              <input type="tel" name="phone"/>
+            </label>
+          </div>
+          <div class="field">
+            <span data-t="contact.form.need" id="need-label">¿Qué necesitas?</span>
+            <div class="chip-row" id="need-chips"><!-- Rendered by JS --></div>
+          </div>
+          <div class="field">
+            <span data-t="contact.form.urgency" id="urgency-label">¿Es una contención urgente?</span>
+            <div class="chip-row">
+              <button type="button" class="chip" id="chip-yes" onclick="toggleUrgency('yes')">
+                <span class="pulse-dot pulse-dot--red"></span>
+                <span data-t="contact.form.yes">Sí, urgente</span>
+              </button>
+              <button type="button" class="chip chip--active" id="chip-no" onclick="toggleUrgency('no')">
+                <span data-t="contact.form.no">No, es consulta</span>
+              </button>
+            </div>
+          </div>
+          <div class="field">
+            <span data-t="contact.form.message">Cuéntanos sobre tu proyecto</span>
+            <textarea name="message" rows="4"></textarea>
+          </div>
+          <button type="submit" class="btn btn--primary btn--lg btn--full" id="submit-btn">
+            <span data-t="contact.form.submit">Enviar solicitud</span>
+            <svg width="16" height="16" viewBox="0 0 14 14"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__top">
+      <div>
+        <a href="#top" class="logo-wordmark">
+          <svg width="26" height="26" viewBox="0 0 48 48" fill="none">
+            <defs>
+              <linearGradient id="lg-footer" x1="0" y1="0" x2="48" y2="48">
+                <stop offset="0" stop-color="#00A3E0"/>
+                <stop offset="1" stop-color="#0047B3"/>
+              </linearGradient>
+            </defs>
+            <path d="M8 26 L20 38 L40 10" stroke="url(#lg-footer)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          </svg>
+          <div class="logo-text">
+            <span class="logo-text__quality">Quality</span>
+            <span class="logo-text__bolca">BOLCA</span>
+          </div>
+        </a>
+        <div class="footer__tag" data-t="footer.tagline">Calidad sin compromisos.</div>
+      </div>
+      <div class="footer__cols" id="footer-cols"><!-- Rendered by JS --></div>
+    </div>
+    <div class="footer__bar">
+      <div data-t="footer.rights">© 2026 Quality Bolca. Todos los derechos reservados.</div>
+      <div class="footer__legal">
+        <a href="#" id="footer-privacy">Privacidad</a>
+        <a href="#" id="footer-terms">Términos</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ========== JAVASCRIPT ========== -->
+<script is:inline>
+(function() {
+
+/* ── i18n data ── */
+const I18N = {
+  es: {
+    nav: { services:'Servicios', industries:'Industrias', process:'Proceso', clients:'Clientes', about:'Nosotros', contact:'Contacto' },
+    cta: { sales:'Contactar a ventas', quote:'Cotizar ahora', learn:'Conocer más', explore:'Explorar servicios' },
+    hero: {
+      eyebrow:'Aseguramiento de calidad',
+      title1:'Calidad sin', title2:'compromisos.', title3:'Precisión que tus clientes pueden sentir.',
+      sub:'Servicios de inspección, sorting y retrabajo para la industria automotriz y manufacturera más exigente del mundo.',
+      scroll:'Descubre cómo trabajamos',
+      badge1:'Certificados', badge2:'Respuesta rápida', badge3:'Despliegue',
+    },
+    marquee:'Confían en nosotros',
+    stats: {
+      title:'Números que hablan por nosotros',
+      sub:'Más de una década protegiendo la cadena de suministro de los OEM y Tier-1 más importantes.',
+      items:[
+        { n:12, suffix:'+', label:'Años de experiencia', sub:'En aseguramiento de calidad industrial' },
+        { n:50, suffix:'M+', label:'Piezas inspeccionadas', sub:'Con trazabilidad 100% documentada' },
+        { n:99.98, suffix:'%', label:'Nivel de conformidad', sub:'Detección y contención efectiva' },
+        { n:24, suffix:'/7', label:'Respuesta rápida', sub:'Equipos desplegados en menos de 2 horas' },
+      ],
+    },
+    services: {
+      eyebrow:'Servicios', title:'Una operación de calidad', title2:'end-to-end.',
+      sub:'Desplegamos equipos certificados directamente en tu planta o en las de tus proveedores. Rápido, trazable y sin fricción.',
+      items:[
+        { id:'01', name:'Inspección de calidad', desc:'Verificación dimensional, visual y funcional bajo tus criterios AQL o al 100%. Reportes diarios con evidencia fotográfica.', tags:['Dimensional','Visual','Funcional'] },
+        { id:'02', name:'Sorting de piezas', desc:'Clasificación de lotes sospechosos en campo. Contención inmediata de no-conformidades sin detener la línea.', tags:['Contención','Lotes mixtos','En piso'] },
+        { id:'03', name:'Retrabajo', desc:'Recuperación de piezas defectuosas con procedimientos validados por el cliente. Mantenemos tu yield y reducimos scrap.', tags:['Rework','Scrap↓','Yield↑'] },
+        { id:'04', name:'Inspección visual', desc:'Acabados, defectos cosméticos y ensambles. Iluminación, lupas y criterios calibrados por nuestros supervisores.', tags:['Cosmético','Ensamble','PPAP'] },
+      ],
+    },
+    industries: {
+      eyebrow:'Industrias', title:'Sectores donde entregamos.',
+      items:[
+        { name:'Automotriz', desc:'OEMs y Tier-1/Tier-2. Estampado, inyección, ensamble y electrónica de vehículo. Atendemos contenciones críticas para mantener tu línea corriendo sin paros no planificados.', code:'AUTO' },
+        { name:'Electrónica', desc:'Componentes, ensamble de PCB, baterías y dispositivos de consumo. Criterios visuales calibrados, manejo ESD en piso y trazabilidad por número de serie.', code:'ELEC' },
+        { name:'Consumo', desc:'Productos de cuidado personal, empaque y bienes de alta rotación. Verificación de conformidad y sorting antes del despacho para proteger tu reputación ante el consumidor final.', code:'CNSM' },
+        { name:'Metalmecánica', desc:'Forjado, maquinado, soldadura y tratamientos superficiales. Sorting dimensional y de acabado para piezas estructurales con criterios definidos por tu ingeniería.', code:'METL' },
+      ],
+    },
+    process: {
+      eyebrow:'Proceso', title:'De la llamada a la línea en', title2:'menos de 2 horas.',
+      sub:'Un proceso refinado después de miles de despliegues. Estandarizado, trazable y comunicado en tiempo real.',
+      steps:[
+        { n:'01', t:'Llamada de contención', d:'Recibimos tu solicitud 24/7. Entendemos el alcance, el criterio y el volumen.' },
+        { n:'02', t:'Despliegue en campo', d:'Supervisor + equipo técnico en tu planta o la de tu proveedor en menos de 2 horas.' },
+        { n:'03', t:'Ejecución controlada', d:'Instrucciones de trabajo, gages calibrados y control estadístico del proceso de inspección.' },
+        { n:'04', t:'Reporte y cierre', d:'Evidencia diaria, métricas en vivo y cierre formal con 8D o el formato que requieras.' },
+      ],
+      stage:'Etapa',
+    },
+    certs: {
+      eyebrow:'Certificaciones', title:'El estándar que respalda cada inspección.',
+      items:[
+        { code:'ISO 9001:2015', name:'Sistema de gestión de calidad' },
+      ],
+      active:'Certificado activo',
+      desc:'La norma ISO 9001:2015 exige procesos documentados, revisión continua y orientación al cliente. Cada inspector que desplegamos opera bajo procedimientos auditables, garantizando que el resultado sea predecible, trazable y conforme a los requisitos específicos de tu operación.',
+      pillars:[
+        { title:'Procesos documentados', body:'Cada tarea de inspección tiene un procedimiento escrito, revisado y actualizado. Nada se improvisa ni depende del criterio individual del inspector.' },
+        { title:'Mejora continua', body:'Analizamos desviaciones y retroalimentación de campo para elevar el estándar de calidad en cada ciclo de operación.' },
+        { title:'Enfoque al cliente', body:'El eje del sistema es identificar y superar los requisitos del cliente en cada entrega, no solo cumplir el mínimo.' },
+        { title:'Trazabilidad total', body:'Registros auditables de cada inspección con evidencia fotográfica y reportes en tiempo real disponibles para tu equipo.' },
+      ],
+    },
+    cases: {
+      eyebrow:'Casos de éxito', title:'Resultados en planta.',
+      items:[
+        { client:'OEM automotriz global', metric:'-72%', label:'PPM en 6 semanas', quote:'Quality Bolca contuvo un issue crítico en menos de 90 minutos y mantuvo la línea corriendo sin paros.', role:'Supplier Quality Manager' },
+        { client:'Tier-1 electrónica', metric:'1.8M', label:'piezas sorteadas', quote:'Trazabilidad perfecta y comunicación diaria. El equipo se integra como si fuera parte de nuestra planta.', role:'Director de Calidad' },
+        { client:'Consumo masivo', metric:'99.98%', label:'nivel de conformidad', quote:'Bajamos el scrap de retrabajo drásticamente. La relación costo-beneficio es clara.', role:'Operations Lead' },
+      ],
+    },
+    locations: {
+      eyebrow:'Cobertura', title:'Donde estés, llegamos.',
+      sub:'Operaciones activas en los principales corredores industriales de México con despliegue cross-border a EE.UU.',
+      hubs:[
+        { city:'Aguascalientes', region:'Bajío · Matriz', type:'HQ' },
+        { city:'Querétaro', region:'Bajío', type:'Hub' },
+        { city:'Guanajuato', region:'Bajío', type:'Hub' },
+        { city:'San Luis Potosí', region:'Centro-Norte', type:'Hub' },
+        { city:'Monterrey', region:'Norte', type:'Hub' },
+        { city:'Saltillo', region:'Norte', type:'Hub' },
+        { city:'Ciudad Juárez', region:'Frontera', type:'Hub' },
+        { city:'Puebla', region:'Centro', type:'Hub' },
+        { city:'Toluca', region:'Centro', type:'Hub' },
+      ],
+    },
+    team: {
+      eyebrow:'Liderazgo', title:'El equipo detrás de cada despliegue.',
+      members:[
+        { name:'Dirección General', role:'Estrategia y relaciones OEM' },
+        { name:'Operaciones', role:'Despliegue y supervisión en campo' },
+        { name:'Calidad', role:'Ingeniería de calidad y 8D' },
+        { name:'Talento', role:'Reclutamiento y capacitación técnica' },
+      ],
+    },
+    contact: {
+      eyebrow:'Contacto', title:'Hablemos de tu operación.',
+      sub:'Nuestro equipo de ventas responde en menos de 24 horas hábiles. Para contenciones urgentes, llámanos directo — estamos 24/7.',
+      form:{ name:'Nombre', company:'Empresa', email:'Correo corporativo', phone:'Teléfono', need:'¿Qué necesitas?', needs:['Inspección','Sorting','Retrabajo','Inspección visual','Otro'], message:'Cuéntanos sobre tu proyecto', submit:'Enviar solicitud', urgency:'¿Es una contención urgente?', yes:'Sí, urgente', no:'No, es consulta' },
+      direct:{ phone:'Línea directa 24/7', email:'Ventas', whatsapp:'WhatsApp' },
+      live:'Operaciones 24/7 activas',
+      sent:{ title:'¡Solicitud enviada!', sub:'Te contactaremos en breve.' },
+    },
+    footer:{ rights:'© 2026 Quality Bolca. Todos los derechos reservados.', tagline:'Calidad sin compromisos.', privacy:'Privacidad', terms:'Términos' },
+  },
+  en: {
+    nav:{ services:'Services', industries:'Industries', process:'Process', clients:'Clients', about:'About', contact:'Contact' },
+    cta:{ sales:'Contact sales', quote:'Request quote', learn:'Learn more', explore:'Explore services' },
+    hero:{
+      eyebrow:'Quality assurance',
+      title1:'Quality with', title2:'no compromise.', title3:'Precision your customers can feel.',
+      sub:'Inspection, sorting and rework services for the world\'s most demanding automotive and manufacturing operations.',
+      scroll:'See how we work',
+      badge1:'Certified', badge2:'Rapid response', badge3:'Deployment',
+    },
+    marquee:'Trusted by',
+    stats:{
+      title:'Numbers that speak for us',
+      sub:'Over a decade protecting the supply chain of the most important OEMs and Tier-1s.',
+      items:[
+        { n:12, suffix:'+', label:'Years of experience', sub:'In industrial quality assurance' },
+        { n:50, suffix:'M+', label:'Parts inspected', sub:'100% documented traceability' },
+        { n:99.98, suffix:'%', label:'Conformance level', sub:'Effective detection and containment' },
+        { n:24, suffix:'/7', label:'Rapid response', sub:'Teams deployed in under 2 hours' },
+      ],
+    },
+    services:{
+      eyebrow:'Services', title:'An end-to-end', title2:'quality operation.',
+      sub:'We deploy certified teams directly inside your plant or your suppliers\' plants. Fast, traceable, frictionless.',
+      items:[
+        { id:'01', name:'Quality inspection', desc:'Dimensional, visual and functional verification under your AQL or 100% criteria. Daily reports with photo evidence.', tags:['Dimensional','Visual','Functional'] },
+        { id:'02', name:'Parts sorting', desc:'On-site classification of suspect lots. Immediate containment of non-conformities without stopping the line.', tags:['Containment','Mixed lots','On-floor'] },
+        { id:'03', name:'Rework', desc:'Recovery of defective parts under customer-validated procedures. We protect your yield and reduce scrap.', tags:['Rework','Scrap↓','Yield↑'] },
+        { id:'04', name:'Visual inspection', desc:'Finishes, cosmetic defects and assemblies. Lighting, loupes and criteria calibrated by our supervisors.', tags:['Cosmetic','Assembly','PPAP'] },
+      ],
+    },
+    industries:{
+      eyebrow:'Industries', title:'Sectors where we deliver.',
+      items:[
+        { name:'Automotive', desc:'OEMs and Tier-1/Tier-2. Stamping, injection, assembly and vehicle electronics. We handle critical containments to keep your line running without unplanned downtime.', code:'AUTO' },
+        { name:'Electronics', desc:'Components, PCB assembly, batteries and consumer devices. Calibrated visual criteria, ESD handling on the floor, and serial-level traceability.', code:'ELEC' },
+        { name:'Consumer', desc:'Personal care, packaging and high-turnover consumer goods. Conformance verification and sorting before dispatch to protect your reputation with the end consumer.', code:'CNSM' },
+        { name:'Metalworking', desc:'Forging, machining, welding and surface treatments. Dimensional and finish sorting for structural parts against criteria defined by your engineering team.', code:'METL' },
+      ],
+    },
+    process:{
+      eyebrow:'Process', title:'From call to line in', title2:'under 2 hours.',
+      sub:'A process refined over thousands of deployments. Standardized, traceable, communicated in real time.',
+      steps:[
+        { n:'01', t:'Containment call', d:'We receive your request 24/7. We scope the work, criteria and volume.' },
+        { n:'02', t:'Field deployment', d:'Supervisor + technical team in your plant or your supplier\'s plant in under 2 hours.' },
+        { n:'03', t:'Controlled execution', d:'Work instructions, calibrated gages and statistical control of the inspection process.' },
+        { n:'04', t:'Report and closure', d:'Daily evidence, live metrics and formal closure with 8D or the format you require.' },
+      ],
+      stage:'Stage',
+    },
+    certs:{
+      eyebrow:'Certifications', title:'The standard behind every inspection.',
+      items:[
+        { code:'ISO 9001:2015', name:'Quality management system' },
+      ],
+      active:'Active certification',
+      desc:'ISO 9001:2015 demands documented processes, continuous review, and customer orientation. Every inspector we deploy operates under auditable procedures, ensuring the outcome is predictable, traceable, and compliant with your operation\'s specific requirements.',
+      pillars:[
+        { title:'Documented processes', body:'Every inspection task has a written, reviewed, and updated procedure. Nothing is improvised or left to individual inspector judgment.' },
+        { title:'Continuous improvement', body:'We analyze field deviations and feedback to raise the quality standard in every operational cycle.' },
+        { title:'Customer focus', body:'The system\'s axis is to identify and exceed customer requirements on every delivery, not merely meet the minimum.' },
+        { title:'Full traceability', body:'Auditable records for every inspection with photo evidence and real-time reports available to your team.' },
+      ],
+    },
+    cases:{
+      eyebrow:'Case studies', title:'Results on the floor.',
+      items:[
+        { client:'Global automotive OEM', metric:'-72%', label:'PPM in 6 weeks', quote:'Quality Bolca contained a critical issue in under 90 minutes and kept the line running with zero downtime.', role:'Supplier Quality Manager' },
+        { client:'Electronics Tier-1', metric:'1.8M', label:'parts sorted', quote:'Flawless traceability and daily communication. The team integrates as if they were part of our plant.', role:'Quality Director' },
+        { client:'Consumer goods', metric:'99.98%', label:'conformance level', quote:'We dropped rework scrap dramatically. The cost-benefit ratio is clear.', role:'Operations Lead' },
+      ],
+    },
+    locations:{
+      eyebrow:'Coverage', title:'Wherever you are, we show up.',
+      sub:'Active operations in Mexico\'s main industrial corridors with cross-border deployment to the U.S.',
+      hubs:[
+        { city:'Aguascalientes', region:'Bajío · Headquarters', type:'HQ' },
+        { city:'Querétaro', region:'Bajío', type:'Hub' },
+        { city:'Guanajuato', region:'Bajío', type:'Hub' },
+        { city:'San Luis Potosí', region:'Central-North', type:'Hub' },
+        { city:'Monterrey', region:'North', type:'Hub' },
+        { city:'Saltillo', region:'North', type:'Hub' },
+        { city:'Ciudad Juárez', region:'Border', type:'Hub' },
+        { city:'Puebla', region:'Central', type:'Hub' },
+        { city:'Toluca', region:'Central', type:'Hub' },
+      ],
+    },
+    team:{
+      eyebrow:'Leadership', title:'The team behind every deployment.',
+      members:[
+        { name:'General Management', role:'Strategy and OEM relations' },
+        { name:'Operations', role:'Deployment and field supervision' },
+        { name:'Quality', role:'Quality engineering and 8D' },
+        { name:'Talent', role:'Recruitment and technical training' },
+      ],
+    },
+    contact:{
+      eyebrow:'Contact', title:'Let\'s talk about your operation.',
+      sub:'Our sales team responds within 24 business hours. For urgent containments, call us direct — we\'re 24/7.',
+      form:{ name:'Name', company:'Company', email:'Corporate email', phone:'Phone', need:'What do you need?', needs:['Inspection','Sorting','Rework','Visual inspection','Other'], message:'Tell us about your project', submit:'Send request', urgency:'Is this an urgent containment?', yes:'Yes, urgent', no:'No, inquiry' },
+      direct:{ phone:'24/7 direct line', email:'Sales', whatsapp:'WhatsApp' },
+      live:'24/7 operations active',
+      sent:{ title:'Request sent!', sub:'We\'ll be in touch shortly.' },
+    },
+    footer:{ rights:'© 2026 Quality Bolca. All rights reserved.', tagline:'Quality with no compromise.', privacy:'Privacy', terms:'Terms' },
+  },
+};
+
+/* ── State ── */
+let lang = localStorage.getItem('qb-lang') || 'es';
+let activeSvc = 0;
+let activeNeed = 0;
+let urgency = 'no';
+let statsAnimated = false;
+
+/* ── Path helpers ── */
+function getByPath(obj, path) {
+  return path.split('.').reduce((o,k) => {
+    if (o == null) return undefined;
+    const n = parseInt(k);
+    return isNaN(n) ? o[k] : o[n];
+  }, obj);
+}
+
+/* ── Apply language ── */
+function applyLang(l) {
+  lang = l;
+  localStorage.setItem('qb-lang', lang);
+  const t = I18N[lang];
+
+  // Toggle button active state
+  document.querySelectorAll('[data-lang]').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.lang === lang);
+  });
+
+  // Update simple data-t text elements
+  document.querySelectorAll('[data-t]').forEach(el => {
+    const val = getByPath(t, el.dataset.t);
+    if (typeof val === 'string') el.textContent = val;
+  });
+
+  // Re-render dynamic sections
+  renderStats();
+  renderServices();
+  renderIndustries();
+  renderProcess();
+  renderCerts();
+  renderCases();
+  renderLocations();
+  renderContact();
+  renderFooter();
+
+  // Update misc labels
+  const liveEl = document.getElementById('ops-live-label');
+  if (liveEl) liveEl.textContent = t.contact.live;
+  const mapHq = document.getElementById('map-hq-label');
+  if (mapHq) mapHq.textContent = lang === 'es' ? 'Matriz' : 'HQ';
+  const privacy = document.getElementById('footer-privacy');
+  if (privacy) privacy.textContent = t.footer.privacy;
+  const terms = document.getElementById('footer-terms');
+  if (terms) terms.textContent = t.footer.terms;
+
+  // Update contact sent state
+  const sentT = document.getElementById('sent-title');
+  const sentS = document.getElementById('sent-sub');
+  if (sentT) sentT.textContent = t.contact.sent.title;
+  if (sentS) sentS.textContent = t.contact.sent.sub;
+}
+
+/* ── STATS ── */
+function countUp(el, to, decimals, suffix, duration) {
+  if (!el) return;
+  const start = performance.now();
+  const run = (now) => {
+    const tt = Math.min(1, (now - start) / duration);
+    const eased = 1 - Math.pow(1-tt, 3);
+    const val = to * eased;
+    el.textContent = (decimals > 0 ? val.toFixed(decimals) : Math.round(val).toLocaleString()) + suffix;
+    if (tt < 1) requestAnimationFrame(run);
+  };
+  requestAnimationFrame(run);
+}
+
+function renderStats() {
+  const grid = document.getElementById('stats-grid');
+  if (!grid) return;
+  const items = I18N[lang].stats.items;
+  grid.innerHTML = items.map((s, i) => `
+    <div class="stat" style="transition-delay:${i*80}ms">
+      <div class="stat__num" id="stat-num-${i}">0${s.suffix}</div>
+      <div class="stat__label">${s.label}</div>
+      <div class="stat__sub">${s.sub}</div>
+      <div class="stat__bar"><div class="stat__barfill" id="stat-bar-${i}"></div></div>
+    </div>
+  `).join('');
+  if (statsAnimated) animateStats();
+}
+
+function animateStats() {
+  const items = I18N[lang].stats.items;
+  items.forEach((s, i) => {
+    const el = document.getElementById('stat-num-' + i);
+    const bar = document.getElementById('stat-bar-' + i);
+    const decimals = (s.n % 1 !== 0) ? 2 : 0;
+    countUp(el, s.n, decimals, s.suffix, 1800);
+    if (bar) setTimeout(() => bar.classList.add('animate'), i * 120 + 400);
+  });
+}
+
+/* ── SERVICES ── */
+function renderServices() {
+  const list = document.getElementById('services-list');
+  if (!list) return;
+  const items = I18N[lang].services.items;
+  const arrow = `<svg width="18" height="18" viewBox="0 0 18 18"><path d="M3 9 L15 9 M10 4 L15 9 L10 14" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  list.innerHTML = items.map((item, i) => `
+    <button class="svc-row${activeSvc === i ? ' svc-row--active' : ''}" data-svc="${i}">
+      <div class="svc-row__id">${item.id}</div>
+      <div class="svc-row__body">
+        <div class="svc-row__name">${item.name}</div>
+        <div class="svc-row__desc">${item.desc}</div>
+        <div class="svc-row__tags">${item.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
+      </div>
+      <div class="svc-row__arrow">${arrow}</div>
+    </button>
+  `).join('');
+  bindServiceHandlers();
+  updateServiceVisual();
+}
+
+function bindServiceHandlers() {
+  document.querySelectorAll('[data-svc]').forEach(btn => {
+    btn.addEventListener('click', () => setService(parseInt(btn.dataset.svc)));
+    btn.addEventListener('mouseenter', () => setService(parseInt(btn.dataset.svc)));
+  });
+}
+
+function setService(i) {
+  activeSvc = i;
+  document.querySelectorAll('[data-svc]').forEach((btn, idx) => {
+    btn.classList.toggle('svc-row--active', idx === i);
+  });
+  document.querySelectorAll('.svc-panel').forEach((p, idx) => {
+    p.classList.toggle('active', idx === i);
+  });
+  updateServiceVisual();
+}
+
+function updateServiceVisual() {
+  const item = I18N[lang].services.items[activeSvc];
+  if (!item) return;
+  const idEl = document.getElementById('svc-vis-id');
+  const nameEl = document.getElementById('svc-vis-name');
+  const liveEl = document.getElementById('svc-live-label');
+  const footEl = document.getElementById('svc-foot-label');
+  if (idEl) idEl.textContent = item.id;
+  if (nameEl) nameEl.textContent = item.name;
+  if (liveEl) liveEl.textContent = lang === 'es' ? 'En vivo' : 'Live';
+  if (footEl) footEl.textContent = (lang === 'es' ? 'inspección' : 'inspection') + '.' + item.id;
+}
+
+/* ── INDUSTRIES ── */
+function renderIndustries() {
+  const grid = document.getElementById('industries-grid');
+  if (!grid) return;
+  const items = I18N[lang].industries.items;
+  const arrow = `<svg width="20" height="20" viewBox="0 0 20 20"><path d="M4 10 L16 10 M11 5 L16 10 L11 15" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  grid.innerHTML = items.map((item, i) => `
+    <div class="ind-card" data-obs="ind" style="transition-delay:${i*70}ms">
+      <div class="ind-card__head">
+        <span class="ind-card__code">${item.code}</span>
+        <span class="ind-card__num">0${i+1}</span>
+      </div>
+      <div class="ind-card__name">${item.name}</div>
+      <div class="ind-card__desc">${item.desc}</div>
+      <div class="ind-card__arrow">${arrow}</div>
+    </div>
+  `).join('');
+  observeAll('[data-obs="ind"]', 'ind-card--in');
+}
+
+/* ── PROCESS ── */
+function renderProcess() {
+  const cont = document.getElementById('process-steps');
+  if (!cont) return;
+  const { steps, stage } = I18N[lang].process;
+  cont.innerHTML = steps.map((step, i) => `
+    <div class="proc-step" data-step="${i}">
+      <div class="proc-step__content">
+        <div class="proc-step__n">STEP ${step.n}</div>
+        <div class="proc-step__t">${step.t}</div>
+        <div class="proc-step__d">${step.d}</div>
+      </div>
+      <div class="proc-step__marker">
+        <div class="proc-step__node"><div class="proc-step__node-inner"></div></div>
+      </div>
+      <div class="proc-step__side">
+        <div class="proc-step__clock-num">${step.n}</div>
+        <div class="proc-step__clock-label">${stage}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+/* ── CERTS ── */
+function renderCerts() {
+  const grid = document.getElementById('certs-grid');
+  if (!grid) return;
+  const d = I18N[lang].certs;
+  const seal = `<svg viewBox="0 0 120 120" width="120" height="120"><circle cx="60" cy="60" r="54" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="1.5" stroke-dasharray="3 4"/><circle cx="60" cy="60" r="44" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="1"/><circle cx="60" cy="60" r="34" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.12)" stroke-width="1"/><path d="M42 60 L56 74 L80 44" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  const icons = [
+    `<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>`,
+    `<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>`,
+    `<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg>`,
+    `<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>`,
+  ];
+  grid.innerHTML = `
+    <div class="cert-feature" data-obs="cert">
+      <div class="cert-feature__left">
+        <div class="cert-feature__seal">${seal}</div>
+        <div class="cert-feature__code">ISO 9001:2015</div>
+        <div class="cert-feature__sub">${d.items[0].name}</div>
+        <div class="cert-feature__pill">
+          <span class="pulse-dot pulse-dot--green"></span>
+          <span>${d.active}</span>
+        </div>
+      </div>
+      <div class="cert-feature__right">
+        <p class="cert-feature__desc">${d.desc}</p>
+      </div>
+    </div>
+    <div class="cert-pillars">
+      ${d.pillars.map((p, i) => `
+        <div class="cert-pillar" data-obs="cert" style="transition-delay:${(i+1)*120}ms">
+          <div class="cert-pillar__icon">${icons[i]}</div>
+          <div class="cert-pillar__title">${p.title}</div>
+          <div class="cert-pillar__body">${p.body}</div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+  observeAll('[data-obs="cert"]', 'cert--in');
+}
+
+/* ── CASES ── */
+function renderCases() {
+  const grid = document.getElementById('cases-grid');
+  if (!grid) return;
+  const items = I18N[lang].cases.items;
+  grid.innerHTML = items.map((c, i) => `
+    <div class="case" data-obs="case" style="transition-delay:${i*120}ms">
+      <div class="case__metric">${c.metric}</div>
+      <div class="case__label">${c.label}</div>
+      <div class="case__sep"></div>
+      <div class="case__quote">"${c.quote}"</div>
+      <div class="case__footer">
+        <div class="case__client">${c.client}</div>
+        <div class="case__role">${c.role}</div>
+      </div>
+    </div>
+  `).join('');
+  observeAll('[data-obs="case"]', 'case--in');
+}
+
+/* ── LOCATIONS ── */
+function renderLocations() {
+  const list = document.getElementById('locations-list');
+  if (!list) return;
+  const hubs = I18N[lang].locations.hubs;
+  list.innerHTML = hubs.map((h, i) => `
+    <div class="loc" data-obs="loc" style="transition-delay:${i*40}ms">
+      <div class="loc__city">
+        <span class="loc__type loc__type--${h.type.toLowerCase()}">${h.type}</span>
+        ${h.city}
+      </div>
+      <div class="loc__region">${h.region}</div>
+    </div>
+  `).join('');
+  observeAll('[data-obs="loc"]', 'loc--in');
+}
+
+/* ── CONTACT ── */
+function renderContact() {
+  const needChips = document.getElementById('need-chips');
+  if (!needChips) return;
+  const needs = I18N[lang].contact.form.needs;
+  needChips.innerHTML = needs.map((n, i) => `
+    <button type="button" class="chip${activeNeed === i ? ' chip--active' : ''}" data-need="${i}">${n}</button>
+  `).join('');
+  document.querySelectorAll('[data-need]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      activeNeed = parseInt(btn.dataset.need);
+      document.querySelectorAll('[data-need]').forEach((b, bi) => b.classList.toggle('chip--active', bi === activeNeed));
+    });
+  });
+}
+
+/* ── FOOTER ── */
+function renderFooter() {
+  const cols = document.getElementById('footer-cols');
+  if (!cols) return;
+  const t = I18N[lang];
+  cols.innerHTML = `
+    <div>
+      <div class="footer__col-t">${t.nav.services}</div>
+      ${t.services.items.map(s => `<a href="#services">${s.name}</a>`).join('')}
+    </div>
+    <div>
+      <div class="footer__col-t">${t.nav.industries}</div>
+      ${t.industries.items.map(s => `<a href="#industries">${s.name}</a>`).join('')}
+    </div>
+    <div>
+      <div class="footer__col-t">${t.nav.contact}</div>
+      <a href="mailto:info.ags@qualitybolca.com">info.ags@qualitybolca.com</a>
+      <a href="tel:+524499139955">(449) 913 9955</a>
+      <a href="#contact">Aguascalientes, México</a>
+    </div>
+  `;
+}
+
+/* ── IntersectionObserver helper ── */
+function observeAll(selector, cls) {
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add(cls); obs.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll(selector).forEach(el => obs.observe(el));
+}
+
+/* ── Nav scroll ── */
+function initNav() {
+  const nav = document.getElementById('qb-nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('nav--scrolled', window.scrollY > 24);
+  }, { passive: true });
+
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener('click', e => {
+      const id = link.getAttribute('href').slice(1);
+      const target = id ? document.getElementById(id) : document.documentElement;
+      if (!target) return;
+      e.preventDefault();
+      const offset = nav.offsetHeight;
+      const top = target.getBoundingClientRect().top + window.scrollY - offset;
+      window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+    });
+  });
+}
+
+/* ── Stats IntersectionObserver gf ── */
+function initStats() {
+  const section = document.getElementById('stats-section');
+  if (!section) return;
+  const obs = new IntersectionObserver((entries) => {
+    if (entries[0].isIntersecting && !statsAnimated) {
+      statsAnimated = true;
+      animateStats();
+      obs.disconnect();
+    }
+  }, { threshold: 0.2 });
+  obs.observe(section);
+}
+
+/* ── Process scroll progress ── */
+function initProcess() {
+  const timeline = document.getElementById('process-timeline');
+  const fill = document.getElementById('process-rail-fill');
+  if (!timeline || !fill) return;
+
+  function updateProcess() {
+    const rect = timeline.getBoundingClientRect();
+    const vh = window.innerHeight;
+    const total = rect.height + vh;
+    const passed = vh - rect.top;
+    const raw = Math.max(0, Math.min(1, passed / total));
+    const p = Math.max(0, Math.min(1, (raw - 0.1) / 0.75));
+    fill.style.height = (p * 100) + '%';
+    const steps = document.querySelectorAll('.proc-step');
+    steps.forEach((step, i) => {
+      const active = p > (i / steps.length) + 0.02;
+      step.classList.toggle('proc-step--active', active);
+    });
+  }
+  window.addEventListener('scroll', updateProcess, { passive: true });
+  updateProcess();
+}
+
+/* ── Team IntersectionObserver ── */
+function initTeam() {
+  observeAll('[data-obs="team"]', 'tm--in');
+}
+
+/* ── Contact form ── */
+function initContactForm() {
+  const form = document.getElementById('contact-form');
+  const sent = document.getElementById('contact-sent');
+  if (!form || !sent) return;
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    form.style.display = 'none';
+    sent.classList.add('visible');
+  });
+}
+
+/* ── Urgency toggle ── */
+window.toggleUrgency = function(v) {
+  urgency = v;
+  document.getElementById('chip-yes').classList.toggle('chip--urgent', v === 'yes');
+  document.getElementById('chip-yes').classList.toggle('chip', v !== 'yes');
+  document.getElementById('chip-no').classList.toggle('chip--active', v === 'no');
+};
+
+/* ── Language toggle ── */
+function initLangToggle() {
+  document.querySelectorAll('[data-lang]').forEach(btn => {
+    btn.addEventListener('click', () => applyLang(btn.dataset.lang));
+  });
+}
+
+/* ── Hero glow parallax ── */
+function initHeroGlow() {
+  const glow = document.getElementById('hero-glow');
+  if (!glow) return;
+  window.addEventListener('scroll', () => {
+    const p = Math.min(1, window.scrollY / window.innerHeight);
+    glow.style.transform = `translate(-50%, -50%) scale(${1 + p * 0.4})`;
+    glow.style.opacity = 1 - p * 0.5;
+  }, { passive: true });
+}
+
+/* ── Locations map (Leaflet) ── */
+const MAP_LOCATIONS = [
+  { lat: 21.8853, lng: -102.2916, name: 'Aguascalientes', hq: true },
+  { lat: 32.5149, lng: -117.0382, name: 'Tijuana' },
+  { lat: 31.6904, lng: -106.4245, name: 'Cd. Juárez' },
+  { lat: 25.6866, lng: -100.3161, name: 'Monterrey' },
+  { lat: 25.4267, lng: -101.0015, name: 'Saltillo' },
+  { lat: 22.1565, lng: -100.9855, name: 'San Luis Potosí' },
+  { lat: 21.0190, lng: -101.2574, name: 'Guanajuato' },
+  { lat: 20.5888, lng: -100.3899, name: 'Querétaro' },
+  { lat: 19.2826, lng:  -99.6557, name: 'Toluca' },
+  { lat: 19.0414, lng:  -98.2063, name: 'Puebla' },
+];
+
+function initMap() {
+  const mapEl = document.getElementById('mexico-map');
+  if (!mapEl) return;
+  const obs = new IntersectionObserver((entries) => {
+    if (entries[0].isIntersecting) { obs.disconnect(); loadLeaflet(); }
+  }, { threshold: 0.15 });
+  obs.observe(mapEl);
+}
+
+function loadLeaflet() {
+  if (window.L) { setupLeafletMap(); return; }
+  const css = document.createElement('link');
+  css.rel = 'stylesheet';
+  css.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
+  document.head.appendChild(css);
+  const js = document.createElement('script');
+  js.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+  js.onload = setupLeafletMap;
+  document.head.appendChild(js);
+}
+
+function setupLeafletMap() {
+  const map = L.map('mexico-map', {
+    center: [23.5, -102.5], zoom: 5,
+    zoomControl: false, attributionControl: false,
+    scrollWheelZoom: false, doubleClickZoom: false,
+    dragging: false, touchZoom: false, keyboard: false,
+  });
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+    subdomains: 'abcd', maxZoom: 19,
+  }).addTo(map);
+
+  const hq = MAP_LOCATIONS.find(l => l.hq);
+  MAP_LOCATIONS.forEach(loc => {
+    if (!loc.hq && hq) {
+      L.polyline([[hq.lat, hq.lng], [loc.lat, loc.lng]], {
+        color: '#0066FF', weight: 1.2, opacity: 0.4, dashArray: '4 5',
+      }).addTo(map);
+    }
+  });
+
+  MAP_LOCATIONS.forEach(loc => {
+    const icon = L.divIcon({
+      className: '',
+      html: loc.hq
+        ? `<div class="map-marker--hq"><div class="map-marker__pulse"></div><div class="map-marker__dot--hq"></div><div class="map-marker__label--hq">${loc.name} · HQ</div></div>`
+        : `<div class="map-marker--hub"><div class="map-marker__dot"></div><div class="map-marker__label">${loc.name}</div></div>`,
+      iconSize: [0, 0], iconAnchor: [0, 0],
+    });
+    L.marker([loc.lat, loc.lng], { icon }).addTo(map);
+  });
+}
+
+/* ── Bootstrap ── */
+document.addEventListener('DOMContentLoaded', () => {
+  applyLang(lang);
+  initNav();
+  initStats();
+  initProcess();
+  initTeam();
+  initContactForm();
+  initLangToggle();
+  initHeroGlow();
+  initMap();
+  observeAll('[data-obs="ind"]', 'ind-card--in');
+});
+
+})();
+</script>
+
+</Layout>

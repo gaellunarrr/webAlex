@@ -1,0 +1,717 @@
+---
+---
+
+<section id="cotizacion" class="section-py quote-section" aria-label="Cotización rápida">
+  <div class="container">
+
+    <div class="quote-layout">
+
+      <!-- Info panel -->
+      <div class="quote-info reveal-left">
+        <span class="section-tag">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+            <line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/>
+          </svg>
+          Cotización Rápida
+        </span>
+        <h2 class="section-title">
+          Obtén un estimado <span class="gradient-text">en segundos</span>
+        </h2>
+        <p class="section-desc" style="max-width:100%; margin-bottom:2rem;">
+          Selecciona el servicio y completa los detalles. Te mostraremos un rango estimado
+          de inversión al instante. Sin compromiso.
+        </p>
+
+        <!-- Benefits -->
+        <ul class="quote-benefits" aria-label="Beneficios">
+          {[
+            ['clock', 'Cotización en menos de 2 minutos'],
+            ['check', 'Sin costo y sin compromiso'],
+            ['phone', 'Asesor te contacta en 24 hrs'],
+            ['shield', 'Información 100% confidencial'],
+          ].map(([icon, text]) => (
+            <li class="quote-benefit">
+              <div class="benefit-icon" aria-hidden="true">
+                {icon === 'clock' && <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>}
+                {icon === 'check' && <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>}
+                {icon === 'phone' && <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.24 1.16 2 2 0 012.21 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.18 6.18l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>}
+                {icon === 'shield' && <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>}
+              </div>
+              <span>{text}</span>
+            </li>
+          ))}
+        </ul>
+
+        <!-- Contact direct -->
+        <div class="quote-direct">
+          <p class="quote-direct-label">¿Prefieres hablar con un asesor?</p>
+          <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+            <a href="tel:+524492734847" class="btn-outline" style="font-size:0.875rem; padding:0.65rem 1.25rem;">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.24 1.16 2 2 0 012.21 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.18 6.18l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/>
+              </svg>
+              Llamar ahora
+            </a>
+            <a href="https://wa.me/524492734847" target="_blank" rel="noopener" class="btn-outline whatsapp-btn" style="font-size:0.875rem; padding:0.65rem 1.25rem;">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+              </svg>
+              WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quote form -->
+      <div class="quote-form-wrap reveal-right">
+        <div class="quote-form glass" id="quote-form" role="form" aria-label="Formulario de cotización rápida">
+
+          <!-- Step indicators -->
+          <div class="steps-bar" role="navigation" aria-label="Pasos del formulario">
+            <div class="steps-line" aria-hidden="true"><div id="steps-progress"></div></div>
+            {[1,2,3].map(n => (
+              <div class={`step-item ${n === 1 ? 'step-item--active' : ''}`}
+                   id={`step-indicator-${n}`}
+                   aria-label={`Paso ${n}`}
+                   aria-current={n === 1 ? 'step' : undefined}>
+                <div class="step-dot">{n}</div>
+                <span class="step-label">
+                  {n === 1 && 'Servicio'}
+                  {n === 2 && 'Detalles'}
+                  {n === 3 && 'Estimado'}
+                </span>
+              </div>
+            ))}
+          </div>
+
+          <!-- Step 1: Select service -->
+          <div class="step-content" id="step-1" role="group" aria-labelledby="step1-heading">
+            <h3 id="step1-heading" class="step-title">¿Qué servicio necesitas?</h3>
+            <div class="service-options" role="radiogroup" aria-label="Opciones de servicio">
+              {[
+                { id: 'aseguramiento', label: 'Aseguramiento de Calidad', sub: 'Inspección, auditorías, control', icon: 'shield' },
+                { id: 'residentes',   label: 'Ingenieros Residentes',    sub: 'Ingenieros in-situ en tu planta',  icon: 'engineer' },
+                { id: 'capacitacion', label: 'Capacitación',             sub: 'Programas de formación',          icon: 'book' },
+              ].map(opt => (
+                <label class="service-option" aria-label={opt.label}>
+                  <input type="radio" name="service" value={opt.id} class="sr-only" />
+                  <div class="option-icon" aria-hidden="true">
+                    {opt.icon === 'shield' && <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>}
+                    {opt.icon === 'engineer' && <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 7h-9M14 17H5M17 17h.01M8 7h.01"/><rect x="3" y="4" width="4" height="6" rx="1"/><rect x="17" y="14" width="4" height="6" rx="1"/></svg>}
+                    {opt.icon === 'book' && <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg>}
+                  </div>
+                  <div>
+                    <div class="option-label">{opt.label}</div>
+                    <div class="option-sub">{opt.sub}</div>
+                  </div>
+                </label>
+              ))}
+            </div>
+          </div>
+
+          <!-- Step 2: Details (hidden until step 1 done) -->
+          <div class="step-content hidden" id="step-2" role="group" aria-labelledby="step2-heading">
+            <h3 id="step2-heading" class="step-title">Cuéntanos más detalles</h3>
+            <div id="details-container"></div>
+          </div>
+
+          <!-- Step 3: Estimate result (hidden) -->
+          <div class="step-content hidden" id="step-3" aria-live="polite">
+            <div id="estimate-result"></div>
+          </div>
+
+          <!-- Navigation buttons -->
+          <div class="quote-nav">
+            <button id="btn-back"  class="btn-outline hidden"  type="button" aria-label="Ir al paso anterior">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+              Anterior
+            </button>
+            <button id="btn-next"  class="btn-primary" type="button" aria-label="Continuar al siguiente paso">
+              Continuar
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+            <a id="btn-contact" href="#contacto" class="btn-primary hidden" aria-label="Ir al formulario de contacto">
+              Contactar Asesor
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+            <button id="btn-restart" class="btn-outline hidden" type="button" aria-label="Iniciar nueva cotización">
+              Nueva Cotización
+            </button>
+          </div>
+
+          <!-- Disclaimer -->
+          <p class="quote-disclaimer" role="note">
+            * Los rangos mostrados son estimativos. El precio final se determina tras evaluación personalizada.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .quote-section {
+    background: var(--bg-secondary);
+    position: relative;
+    overflow: hidden;
+  }
+  .quote-section::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+  }
+
+  .quote-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+  @media (min-width: 1024px) {
+    .quote-layout { grid-template-columns: 1fr 1.1fr; }
+  }
+
+  /* Info panel */
+  .quote-benefits {
+    list-style: none;
+    padding: 0; margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+    margin-bottom: 2rem;
+  }
+  .quote-benefit {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.9375rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+  }
+  .benefit-icon {
+    width: 32px; height: 32px;
+    background: rgba(79,110,247,0.10);
+    border-radius: var(--radius-sm);
+    color: var(--blue-light);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  [data-theme="light"] .benefit-icon { background: rgba(37,99,235,0.08); color: var(--blue); }
+
+  .quote-direct {
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+  }
+  .quote-direct-label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: 0.75rem;
+  }
+  .whatsapp-btn:hover {
+    border-color: #25d366 !important;
+    color: #25d366 !important;
+    background: rgba(37,211,102,0.07) !important;
+  }
+
+  /* Form wrap */
+  .quote-form-wrap { position: sticky; top: 6rem; }
+  .quote-form {
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .quote-form::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--blue), var(--gold));
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  }
+
+  /* Steps bar */
+  .steps-bar {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    margin-bottom: 2rem;
+    position: relative;
+  }
+  .steps-line {
+    position: absolute;
+    left: calc(33.33% / 2);
+    right: calc(33.33% / 2);
+    top: 16px;
+    height: 2px;
+    background: var(--border);
+    z-index: -1;
+  }
+  #steps-progress {
+    height: 100%;
+    width: 0%;
+    background: var(--gradient-blue);
+    border-radius: 2px;
+    transition: width 0.5s ease;
+  }
+  .step-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+    position: relative;
+    z-index: 1;
+  }
+  .step-dot {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: var(--bg-card-solid);
+    border: 2px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    transition: var(--transition);
+    position: relative;
+    z-index: 1;
+  }
+  .step-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    transition: var(--transition);
+  }
+  .step-item--active .step-dot {
+    background: var(--gradient-blue);
+    border-color: transparent;
+    color: #fff;
+    box-shadow: 0 0 16px rgba(79,110,247,0.4);
+  }
+  .step-item--active .step-label { color: var(--blue-light); }
+  .step-item--done .step-dot {
+    background: rgba(79,110,247,0.15);
+    border-color: var(--blue);
+    color: var(--blue-light);
+  }
+  [data-theme="light"] .step-item--active .step-label { color: var(--blue); }
+  [data-theme="light"] .step-item--done .step-dot { color: var(--blue); }
+
+  /* Step content */
+  .step-title {
+    font-size: 1.125rem;
+    font-weight: 800;
+    margin-bottom: 1.25rem;
+  }
+
+  /* Service options */
+  .service-options {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .service-option {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: var(--transition);
+  }
+  .service-option:hover { border-color: var(--border-hover); background: rgba(79,110,247,0.05); }
+  .service-option.selected {
+    border-color: var(--blue);
+    background: rgba(79,110,247,0.08);
+  }
+  [data-theme="light"] .service-option.selected { background: rgba(37,99,235,0.07); }
+  .option-icon {
+    width: 40px; height: 40px;
+    border-radius: var(--radius-sm);
+    background: rgba(79,110,247,0.10);
+    color: var(--blue-light);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    transition: var(--transition);
+  }
+  [data-theme="light"] .option-icon { background: rgba(37,99,235,0.08); color: var(--blue); }
+  .service-option.selected .option-icon {
+    background: rgba(79,110,247,0.20);
+  }
+  .option-label { font-size: 0.9375rem; font-weight: 700; }
+  .option-sub   { font-size: 0.8125rem; color: var(--text-secondary); margin-top: 0.1rem; }
+
+  /* Form controls (injected dynamically — must be :global so Astro scoping doesn't strip them) */
+  :global(.form-group) {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    margin-bottom: 1rem;
+  }
+  :global(.form-label) {
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+  }
+  :global(.form-control) {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    color: var(--text-primary);
+    font-size: 0.9375rem;
+    font-family: inherit;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    padding-right: 2.5rem;
+  }
+  :global(input.form-control) {
+    background-image: none;
+    padding-right: 1rem;
+  }
+  :global(.form-control:focus) {
+    outline: none;
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(79,110,247,0.15);
+  }
+  :global(.form-control:hover) { border-color: var(--border-hover); }
+  :global(option) { background: var(--bg-secondary); color: var(--text-primary); }
+
+  /* Estimate result (injected dynamically) */
+  :global(.estimate-box) {
+    text-align: center;
+    padding: 1.5rem 1rem;
+  }
+  :global(.estimate-range-label) {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    margin-bottom: 0.75rem;
+  }
+  :global(.estimate-range) {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: clamp(1.75rem, 5vw, 2.5rem);
+    font-weight: 900;
+    background: var(--gradient-text);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.5rem;
+  }
+  :global(.estimate-unit) {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    margin-bottom: 1.5rem;
+  }
+  :global(.estimate-note) {
+    font-size: 0.8125rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+    padding: 0.875rem 1rem;
+    background: rgba(245,158,11,0.07);
+    border: 1px solid rgba(245,158,11,0.18);
+    border-radius: var(--radius-sm);
+    margin-bottom: 1rem;
+  }
+  :global([data-theme="light"] .estimate-note) { background: rgba(217,119,6,0.06); border-color: rgba(217,119,6,0.15); }
+
+  /* Nav buttons */
+  .quote-nav {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+  }
+  .quote-nav .btn-primary,
+  .quote-nav .btn-outline {
+    flex: 1;
+    justify-content: center;
+    font-size: 0.9375rem;
+  }
+
+  .quote-disclaimer {
+    font-size: 0.775rem;
+    color: var(--text-muted);
+    text-align: center;
+    margin-top: 1rem;
+    line-height: 1.4;
+  }
+
+  .hidden { display: none !important; }
+</style>
+
+<script>
+  /* ──────────────────────────────────────────
+     Quick Quote logic
+  ────────────────────────────────────────── */
+
+  const PRICING = {
+    aseguramiento: {
+      subTypes: [
+        { value: 'recibo', label: 'Inspección de Recibo', unit: 'turno (8 hrs)', min: 800,  max: 1500 },
+        { value: 'linea',  label: 'Control en Línea',     unit: 'turno (8 hrs)', min: 1000, max: 2000 },
+        { value: 'auditoria', label: 'Auditoría de Producto', unit: 'día', min: 2500, max: 6000 },
+      ],
+    },
+    residentes: {
+      levels: [
+        { value: 'junior',      label: 'Ingeniero Junior (1-2 años)',    min: 18000, max: 22000 },
+        { value: 'senior',      label: 'Ingeniero Senior (3-5 años)',    min: 25000, max: 35000 },
+        { value: 'especialista', label: 'Especialista (5+ años)',        min: 35000, max: 50000 },
+      ],
+    },
+    capacitacion: {
+      types: [
+        { value: 'basica',    label: 'Básica (hasta 15 personas)',    min: 4500,  max: 7000 },
+        { value: 'avanzada',  label: 'Avanzada (hasta 15 personas)',  min: 8000,  max: 15000 },
+      ],
+    },
+  };
+
+  let currentStep = 1;
+  let selectedService: string | null = null;
+  let formData: Record<string, string> = {};
+
+  const stepIndicators = [1,2,3].map(n => document.getElementById(`step-indicator-${n}`)!);
+  const progressEl     = document.getElementById('steps-progress')!;
+  const step1El        = document.getElementById('step-1')!;
+  const step2El        = document.getElementById('step-2')!;
+  const step3El        = document.getElementById('step-3')!;
+  const detailsEl      = document.getElementById('details-container')!;
+  const estimateEl     = document.getElementById('estimate-result')!;
+  const btnNext        = document.getElementById('btn-next')!;
+  const btnBack        = document.getElementById('btn-back')!;
+  const btnContact     = document.getElementById('btn-contact')!;
+  const btnRestart     = document.getElementById('btn-restart')!;
+
+  /* ── Step rendering ── */
+  function goToStep(n: number) {
+    currentStep = n;
+
+    step1El.classList.toggle('hidden', n !== 1);
+    step2El.classList.toggle('hidden', n !== 2);
+    step3El.classList.toggle('hidden', n !== 3);
+
+    btnBack.classList.toggle('hidden', n <= 1);
+    btnNext.classList.toggle('hidden', n === 3);
+    btnContact.classList.toggle('hidden', n !== 3);
+    btnRestart.classList.toggle('hidden', n !== 3);
+
+    /* Progress */
+    progressEl.style.width = n === 1 ? '0%' : n === 2 ? '50%' : '100%';
+
+    stepIndicators.forEach((si, i) => {
+      si.classList.remove('step-item--active', 'step-item--done');
+      si.removeAttribute('aria-current');
+      if (i + 1 === n) {
+        si.classList.add('step-item--active');
+        si.setAttribute('aria-current', 'step');
+      } else if (i + 1 < n) {
+        si.classList.add('step-item--done');
+      }
+    });
+  }
+
+  /* ── Service option selection ── */
+  document.querySelectorAll('.service-option').forEach(opt => {
+    opt.addEventListener('click', () => {
+      document.querySelectorAll('.service-option').forEach(o => o.classList.remove('selected'));
+      opt.classList.add('selected');
+      const radio = opt.querySelector('input[type="radio"]') as HTMLInputElement;
+      radio.checked = true;
+      selectedService = radio.value;
+    });
+  });
+
+  /* ── Build step 2 form ── */
+  function buildStep2() {
+    if (!selectedService) return;
+    detailsEl.innerHTML = '';
+    formData = {};
+
+    if (selectedService === 'aseguramiento') {
+      const p = PRICING.aseguramiento;
+      detailsEl.innerHTML = `
+        <div class="form-group">
+          <label class="form-label" for="q-subtype">Tipo de inspección</label>
+          <select class="form-control" id="q-subtype" name="subtype" aria-required="true">
+            ${p.subTypes.map(s => `<option value="${s.value}">${s.label}</option>`).join('')}
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="q-qty">Cantidad de ${p.subTypes[0].unit}s</label>
+          <input type="number" class="form-control" id="q-qty" name="qty"
+                 min="1" max="500" value="5" aria-required="true" />
+        </div>
+      `;
+      document.getElementById('q-subtype')?.addEventListener('change', (e) => {
+        const val = (e.target as HTMLSelectElement).value;
+        const sub = p.subTypes.find(s => s.value === val);
+        const lbl = document.querySelector('label[for="q-qty"]');
+        if (lbl && sub) lbl.textContent = `Cantidad de ${sub.unit}s`;
+      });
+
+    } else if (selectedService === 'residentes') {
+      const p = PRICING.residentes;
+      detailsEl.innerHTML = `
+        <div class="form-group">
+          <label class="form-label" for="q-level">Nivel del ingeniero</label>
+          <select class="form-control" id="q-level" name="level" aria-required="true">
+            ${p.levels.map(l => `<option value="${l.value}">${l.label}</option>`).join('')}
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="q-months">Duración (meses)</label>
+          <input type="number" class="form-control" id="q-months" name="months"
+                 min="1" max="36" value="3" aria-required="true" />
+        </div>
+      `;
+
+    } else if (selectedService === 'capacitacion') {
+      const p = PRICING.capacitacion;
+      detailsEl.innerHTML = `
+        <div class="form-group">
+          <label class="form-label" for="q-type">Tipo de capacitación</label>
+          <select class="form-control" id="q-type" name="ctype" aria-required="true">
+            ${p.types.map(t => `<option value="${t.value}">${t.label}</option>`).join('')}
+            <option value="personalizada">Personalizada (Consultar)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="q-people">Número de participantes</label>
+          <input type="number" class="form-control" id="q-people" name="people"
+                 min="1" max="200" value="10" aria-required="true" />
+        </div>
+      `;
+    }
+  }
+
+  /* ── Calculate estimate ── */
+  function calcEstimate(): string {
+    let min = 0, max = 0, unit = '';
+
+    if (selectedService === 'aseguramiento') {
+      const subtype = (document.getElementById('q-subtype') as HTMLSelectElement)?.value || 'recibo';
+      const qty = parseInt((document.getElementById('q-qty') as HTMLInputElement)?.value || '1', 10);
+      const sub = PRICING.aseguramiento.subTypes.find(s => s.value === subtype)!;
+      min = sub.min * qty;
+      max = sub.max * qty;
+      unit = `por ${qty} ${sub.unit}${qty > 1 ? 's' : ''}`;
+
+    } else if (selectedService === 'residentes') {
+      const level = (document.getElementById('q-level') as HTMLSelectElement)?.value || 'junior';
+      const months = parseInt((document.getElementById('q-months') as HTMLInputElement)?.value || '1', 10);
+      const lvl = PRICING.residentes.levels.find(l => l.value === level)!;
+      min = lvl.min * months;
+      max = lvl.max * months;
+      unit = `por ${months} mes${months > 1 ? 'es' : ''}`;
+
+    } else if (selectedService === 'capacitacion') {
+      const ctype = (document.getElementById('q-type') as HTMLSelectElement)?.value || 'basica';
+      if (ctype === 'personalizada') {
+        return renderCustomEstimate();
+      }
+      const people = parseInt((document.getElementById('q-people') as HTMLInputElement)?.value || '10', 10);
+      const t = PRICING.capacitacion.types.find(t => t.value === ctype)!;
+      const multiplier = people > 15 ? 1 + (people - 15) * 0.05 : 1;
+      min = Math.round(t.min * multiplier);
+      max = Math.round(t.max * multiplier);
+      unit = `para ${people} persona${people > 1 ? 's' : ''}`;
+    }
+
+    const fmt = (n: number) => n.toLocaleString('es-MX');
+    return `
+      <div class="estimate-box">
+        <p class="estimate-range-label">Estimado de inversión</p>
+        <div class="estimate-range">$${fmt(min)} – $${fmt(max)}</div>
+        <p class="estimate-unit">MXN ${unit}</p>
+        <p class="estimate-note">
+          ⚡ Este es un estimado orientativo. Un asesor te contactará para ofrecerte una
+          propuesta personalizada y exacta sin ningún costo adicional.
+        </p>
+        <div style="display:flex; flex-direction:column; gap:0.5rem; margin-bottom:0.5rem;">
+          <div style="display:flex; justify-content:space-between; font-size:0.875rem;">
+            <span style="color:var(--text-secondary);">Servicio seleccionado</span>
+            <span style="font-weight:700;">${getServiceLabel()}</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; font-size:0.875rem;">
+            <span style="color:var(--text-secondary);">Rango mínimo</span>
+            <span style="font-weight:700; color:var(--blue-light);">$${fmt(min)} MXN</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; font-size:0.875rem;">
+            <span style="color:var(--text-secondary);">Rango máximo</span>
+            <span style="font-weight:700; color:var(--gold-light);">$${fmt(max)} MXN</span>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderCustomEstimate(): string {
+    return `
+      <div class="estimate-box">
+        <p class="estimate-range-label">Programa Personalizado</p>
+        <div style="font-size:3rem; margin:0.5rem 0;">🎯</div>
+        <p style="font-size:1.0625rem; font-weight:700; margin-bottom:0.5rem;">Cotización especial</p>
+        <p class="estimate-note">
+          Los programas personalizados requieren evaluación de tus necesidades específicas.
+          Un especialista te contactará para diseñar el programa ideal para tu empresa.
+        </p>
+      </div>
+    `;
+  }
+
+  function getServiceLabel(): string {
+    const labels: Record<string, string> = {
+      aseguramiento: 'Aseguramiento de Calidad',
+      residentes: 'Ingenieros Residentes',
+      capacitacion: 'Capacitación',
+    };
+    return labels[selectedService || ''] || '';
+  }
+
+  /* ── Button handlers ── */
+  btnNext.addEventListener('click', () => {
+    if (currentStep === 1) {
+      if (!selectedService) {
+        document.querySelector('.service-options')?.setAttribute('aria-invalid', 'true');
+        alert('Por favor selecciona un servicio para continuar.');
+        return;
+      }
+      buildStep2();
+      goToStep(2);
+    } else if (currentStep === 2) {
+      const html = calcEstimate();
+      estimateEl.innerHTML = html;
+      goToStep(3);
+    }
+  });
+
+  btnBack.addEventListener('click', () => {
+    if (currentStep > 1) goToStep(currentStep - 1);
+  });
+
+  btnRestart.addEventListener('click', () => {
+    selectedService = null;
+    formData = {};
+    document.querySelectorAll('.service-option').forEach(o => o.classList.remove('selected'));
+    document.querySelectorAll('.service-option input').forEach((i) => {
+      (i as HTMLInputElement).checked = false;
+    });
+    goToStep(1);
+  });
+</script>

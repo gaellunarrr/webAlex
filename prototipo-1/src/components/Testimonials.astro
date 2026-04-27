@@ -1,0 +1,269 @@
+---
+const testimonials = [
+  {
+    name: 'Carlos Méndez',
+    role: 'Gerente de Calidad',
+    company: 'Automotriz del Centro',
+    text: 'Quality BOLCA transformó por completo nuestros procesos de calidad. Su equipo es altamente profesional y el impacto en nuestra planta fue notorio desde la primera semana. Reducimos rechazos en un 40%.',
+    stars: 5,
+    initials: 'CM',
+    color: 'blue',
+  },
+  {
+    name: 'Ana García',
+    role: 'Directora de Operaciones',
+    company: 'Manufactura Noreste',
+    text: 'Llevamos 5 años trabajando con Quality BOLCA. Su compromiso, expertise y disponibilidad son incomparables en la región. Los ingenieros residentes que nos asignan son de primer nivel.',
+    stars: 5,
+    initials: 'AG',
+    color: 'gold',
+  },
+  {
+    name: 'Roberto Sánchez',
+    role: 'CEO',
+    company: 'Industrias Tecnológicas de Ags.',
+    text: 'El ingeniero residente que nos asignaron fue clave para lograr nuestra certificación ISO 9001. Su conocimiento, proactividad y enfoque en resultados superaron todas nuestras expectativas.',
+    stars: 5,
+    initials: 'RS',
+    color: 'blue',
+  },
+  {
+    name: 'Patricia Lozano',
+    role: 'Jefe de Planta',
+    company: 'Componentes Industriales MX',
+    text: 'La capacitación que recibió nuestro equipo fue excepcional. Los instructores tienen dominio real del tema y logran que el aprendizaje sea dinámico y aplicable al día a día de la producción.',
+    stars: 5,
+    initials: 'PL',
+    color: 'gold',
+  },
+];
+---
+
+<section id="testimonios" class="section-py testimonials-section" aria-label="Testimonios de clientes">
+  <div class="container">
+
+    <!-- Heading -->
+    <div class="test-head reveal">
+      <span class="section-tag">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6z"/>
+        </svg>
+        Testimonios
+      </span>
+      <h2 class="section-title">
+        Lo que dicen nuestros <span class="gradient-text">clientes</span>
+      </h2>
+      <p class="section-desc">
+        Más de 500 empresas confían en nosotros. Estas son algunas de sus historias.
+      </p>
+    </div>
+
+    <!-- Testimonials carousel -->
+    <div class="testimonials-track-wrap" aria-label="Carrusel de testimonios">
+      <div class="testimonials-track" id="test-track" role="list">
+        {testimonials.map((t, i) => (
+          <article class={`test-card card test-card--${t.color}`}
+                   role="listitem"
+                   aria-label={`Testimonio de ${t.name}`}>
+            <!-- Stars -->
+            <div class="test-stars" aria-label={`${t.stars} estrellas de 5`}>
+              {Array.from({ length: t.stars }).map(() => (
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                </svg>
+              ))}
+            </div>
+
+            <!-- Quote -->
+            <blockquote class="test-quote">
+              <svg class="quote-mark" width="28" height="28" viewBox="0 0 24 24" fill="currentColor"
+                   aria-hidden="true" opacity="0.15">
+                <path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/>
+                <path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"/>
+              </svg>
+              "{t.text}"
+            </blockquote>
+
+            <!-- Author -->
+            <footer class="test-author">
+              <div class={`test-avatar test-avatar--${t.color}`} aria-hidden="true">
+                {t.initials}
+              </div>
+              <div>
+                <div class="test-name">{t.name}</div>
+                <div class="test-role">{t.role} · {t.company}</div>
+              </div>
+            </footer>
+          </article>
+        ))}
+      </div>
+
+      <!-- Navigation -->
+      <div class="test-nav" role="group" aria-label="Controles del carrusel">
+        <button id="test-prev" class="test-nav-btn" aria-label="Testimonio anterior">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+            <path d="M19 12H5M12 19l-7-7 7-7"/>
+          </svg>
+        </button>
+        <div class="test-dots" id="test-dots" role="group" aria-label="Indicadores de posición"></div>
+        <button id="test-next" class="test-nav-btn" aria-label="Siguiente testimonio">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .test-head { margin-bottom: 3.5rem; }
+
+  .testimonials-track-wrap { position: relative; }
+
+  .testimonials-track {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(300px, 1fr));
+    gap: 1.25rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 1rem;
+    cursor: grab;
+  }
+  .testimonials-track::-webkit-scrollbar { display: none; }
+  .testimonials-track.dragging { cursor: grabbing; }
+
+  @media (min-width: 768px) {
+    .testimonials-track { grid-template-columns: repeat(4, minmax(320px, 1fr)); }
+  }
+
+  .test-card {
+    scroll-snap-align: start;
+    padding: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    min-width: 300px;
+    transition: var(--transition);
+  }
+  .test-card--blue:hover { border-color: rgba(79,110,247,0.35); box-shadow: var(--shadow-md), var(--shadow-glow); }
+  .test-card--gold:hover { border-color: rgba(245,158,11,0.35); box-shadow: var(--shadow-md), var(--shadow-gold); }
+
+  .test-stars {
+    display: flex;
+    gap: 0.25rem;
+    color: var(--gold-light);
+  }
+  [data-theme="light"] .test-stars { color: var(--gold); }
+
+  .test-quote {
+    font-size: 0.9375rem;
+    color: var(--text-secondary);
+    line-height: 1.75;
+    flex: 1;
+    position: relative;
+    font-style: italic;
+  }
+  .quote-mark {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--blue-light);
+  }
+
+  .test-author {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+  }
+  .test-avatar {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.875rem;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+  .test-avatar--blue { background: rgba(79,110,247,0.15); color: var(--blue-light); }
+  .test-avatar--gold { background: rgba(245,158,11,0.15); color: var(--gold-light); }
+  [data-theme="light"] .test-avatar--blue { color: var(--blue); }
+  [data-theme="light"] .test-avatar--gold { color: var(--gold); }
+
+  .test-name { font-size: 0.9rem; font-weight: 700; }
+  .test-role { font-size: 0.8rem; color: var(--text-secondary); margin-top: 0.1rem; }
+
+  /* Navigation */
+  .test-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+  .test-nav-btn {
+    width: 40px; height: 40px;
+    border-radius: var(--radius-sm);
+    background: var(--bg-card-solid);
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+    display: flex; align-items: center; justify-content: center;
+    transition: var(--transition);
+  }
+  .test-nav-btn:hover { border-color: var(--blue); color: var(--blue-light); }
+  [data-theme="light"] .test-nav-btn:hover { color: var(--blue); }
+
+  .test-dots { display: flex; gap: 0.4rem; }
+  .test-dot {
+    width: 8px; height: 8px;
+    border-radius: 4px;
+    background: var(--border);
+    transition: width 0.3s, background 0.3s;
+  }
+  .test-dot.active { width: 24px; background: var(--blue); }
+  [data-theme="light"] .test-dot.active { background: var(--blue); }
+</style>
+
+<script>
+  const track  = document.getElementById('test-track')!;
+  const dotsEl = document.getElementById('test-dots')!;
+  const cards  = track.querySelectorAll('.test-card');
+  const total  = cards.length;
+  let current  = 0;
+
+  /* Build dots */
+  for (let i = 0; i < total; i++) {
+    const d = document.createElement('button');
+    d.className = 'test-dot' + (i === 0 ? ' active' : '');
+    d.setAttribute('aria-label', `Ir al testimonio ${i + 1}`);
+    d.addEventListener('click', () => scrollTo(i));
+    dotsEl.appendChild(d);
+  }
+
+  function scrollTo(idx: number) {
+    current = Math.max(0, Math.min(idx, total - 1));
+    const card = cards[current] as HTMLElement;
+    track.scrollLeft = card.offsetLeft - 8;
+    dotsEl.querySelectorAll('.test-dot').forEach((d, i) =>
+      d.classList.toggle('active', i === current)
+    );
+  }
+
+  document.getElementById('test-prev')?.addEventListener('click', () => scrollTo(current - 1));
+  document.getElementById('test-next')?.addEventListener('click', () => scrollTo(current + 1));
+
+  /* Drag scroll */
+  let isDown = false, startX = 0, scrollLeft = 0;
+  track.addEventListener('mousedown',  e => { isDown = true; track.classList.add('dragging'); startX = e.pageX - track.offsetLeft; scrollLeft = track.scrollLeft; });
+  track.addEventListener('mouseleave', () => { isDown = false; track.classList.remove('dragging'); });
+  track.addEventListener('mouseup',    () => { isDown = false; track.classList.remove('dragging'); });
+  track.addEventListener('mousemove',  e => {
+    if (!isDown) return;
+    e.preventDefault();
+    const x = e.pageX - track.offsetLeft;
+    track.scrollLeft = scrollLeft - (x - startX) * 1.5;
+  });
+</script>

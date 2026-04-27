@@ -1,0 +1,500 @@
+---
+const services = [
+  {
+    id: 'aseguramiento',
+    tag: 'Servicio Principal',
+    num: '01',
+    title: 'Aseguramiento de Calidad',
+    subtitle: 'Cero defectos. Cero sorpresas.',
+    desc: 'Garantizamos la conformidad de tus productos y procesos con inspección especializada, auditorías y control riguroso en cada etapa de producción.',
+    features: [
+      { icon: 'scan',    text: 'Inspección de recibo y salida' },
+      { icon: 'cpu',     text: 'Control de procesos en línea' },
+      { icon: 'audit',   text: 'Auditorías de producto y proceso' },
+      { icon: 'device',  text: 'Manejo de dispositivos de control' },
+      { icon: 'report',  text: 'Reportes detallados en tiempo real' },
+      { icon: 'alert',   text: 'Atención a no conformidades' },
+    ],
+    color: 'blue',
+    stat: { value: '500+', label: 'Clientes activos' },
+  },
+  {
+    id: 'residentes',
+    tag: 'Servicio Especializado',
+    num: '02',
+    title: 'Ingenieros Residentes',
+    subtitle: 'Tu equipo de calidad, en tu planta.',
+    desc: 'Asignamos ingenieros de calidad directamente en tus instalaciones para supervisión continua, soporte técnico inmediato y mejora constante de tus procesos.',
+    features: [
+      { icon: 'user',    text: 'Ingenieros calificados in-situ' },
+      { icon: 'eye',     text: 'Supervisión continua de producción' },
+      { icon: 'bolt',    text: 'Soporte técnico inmediato' },
+      { icon: 'tools',   text: 'Gestión de problemas en planta' },
+      { icon: 'chat',    text: 'Comunicación directa con tu equipo' },
+      { icon: 'chart',   text: 'Informes periódicos de desempeño' },
+    ],
+    color: 'gold',
+    stat: { value: '50+', label: 'Ingenieros certificados' },
+  },
+  {
+    id: 'capacitacion',
+    tag: 'Servicio Complementario',
+    num: '03',
+    title: 'Capacitación Industrial',
+    subtitle: 'Conocimiento que transforma equipos.',
+    desc: 'Programas de formación especializados para elevar las competencias de tu personal en calidad, normatividad y metodologías de mejora continua.',
+    features: [
+      { icon: 'book',    text: 'Cursos de normatividad ISO 9001' },
+      { icon: 'layers',  text: 'Metodologías Kaizen y PDCA' },
+      { icon: 'award',   text: 'Certificaciones reconocidas' },
+      { icon: 'group',   text: 'Talleres in-company o presencial' },
+      { icon: 'online',  text: 'Modalidad presencial y en línea' },
+      { icon: 'custom',  text: 'Programas a la medida' },
+    ],
+    color: 'blue',
+    stat: { value: '98%', label: 'Satisfacción' },
+  },
+];
+---
+
+<section id="servicios" class="section-py svc-section" aria-label="Servicios de Quality BOLCA">
+  <div class="container">
+
+    <!-- Heading -->
+    <div class="svc-head reveal">
+      <span class="section-tag">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+          <rect x="2" y="3" width="20" height="14" rx="2"/>
+          <path d="M8 21h8M12 17v4"/>
+        </svg>
+        Nuestros Servicios
+      </span>
+      <h2 class="section-title">
+        Soluciones de calidad <span class="gradient-text">a tu medida</span>
+      </h2>
+      <p class="section-desc">
+        Servicios especializados diseñados para adaptarse a las necesidades específicas
+        de tu industria y escalar contigo.
+      </p>
+    </div>
+
+    <!-- Tab nav -->
+    <div class="svc-tabs reveal" role="tablist" aria-label="Servicios">
+      {services.map((s, i) => (
+        <button
+          class={`svc-tab ${i === 0 ? 'svc-tab--active' : ''}`}
+          role="tab"
+          aria-selected={i === 0 ? 'true' : 'false'}
+          aria-controls={`svc-panel-${s.id}`}
+          id={`svc-tab-${s.id}`}
+          data-idx={String(i)}
+          type="button"
+        >
+          <span class={`svc-tab-num svc-tab-num--${s.color}`}>{s.num}</span>
+          <span class="svc-tab-label">{s.title}</span>
+        </button>
+      ))}
+      <div class="svc-tab-indicator" aria-hidden="true"></div>
+    </div>
+
+    <!-- Panels -->
+    <div class="svc-panels">
+      {services.map((s, i) => (
+        <div
+          class={`svc-panel ${i === 0 ? 'svc-panel--active' : ''}`}
+          role="tabpanel"
+          id={`svc-panel-${s.id}`}
+          aria-labelledby={`svc-tab-${s.id}`}
+          hidden={i !== 0}
+        >
+          <div class="svc-card" data-color={s.color}>
+
+            <!-- Left: info -->
+            <div class="svc-card-info">
+              <div class="svc-card-top">
+                <span class={`svc-pill svc-pill--${s.color}`}>{s.tag}</span>
+                <span class={`svc-num-bg`} aria-hidden="true">{s.num}</span>
+              </div>
+
+              <h3 class="svc-title">{s.title}</h3>
+              <p class={`svc-subtitle svc-subtitle--${s.color}`}>{s.subtitle}</p>
+              <p class="svc-desc">{s.desc}</p>
+
+              <!-- Stat badge -->
+              <div class={`svc-stat svc-stat--${s.color}`}>
+                <span class="svc-stat-value">{s.stat.value}</span>
+                <span class="svc-stat-label">{s.stat.label}</span>
+              </div>
+
+              <a href="#cotizacion" class={`svc-cta svc-cta--${s.color}`}>
+                Cotizar este servicio
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                  <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+              </a>
+            </div>
+
+            <!-- Right: feature grid -->
+            <div class="svc-features-wrap">
+              <ul class="svc-features" aria-label={`Características de ${s.title}`}>
+                {s.features.map((f, fi) => (
+                  <li class={`svc-feat svc-feat--${s.color}`} style={`--fi:${fi}`}>
+                    <span class={`svc-feat-dot svc-feat-dot--${s.color}`} aria-hidden="true"></span>
+                    <span>{f.text}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <!-- Decorative background shape -->
+              <div aria-hidden="true" style="position:absolute;bottom:-30px;right:-30px;width:200px;height:200px;pointer-events:none;z-index:0;overflow:hidden;">
+                <svg width="200" height="200" viewBox="0 0 200 200" fill="none" style={`opacity:0.055; color:var(--${s.color === 'blue' ? 'blue' : 'gold'})`}>
+                  <path d="M100 10 L182 55 L182 145 L100 190 L18 145 L18 55 Z" stroke="currentColor" stroke-width="1.5"/>
+                  <path d="M100 40 L162 75 L162 125 L100 160 L38 125 L38 75 Z" stroke="currentColor" stroke-width="1"/>
+                  <path d="M100 70 L142 95 L142 105 L100 130 L58 105 L58 95 Z" stroke="currentColor" stroke-width="0.75"/>
+                </svg>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <!-- Progress dots -->
+    <div class="svc-dots" aria-hidden="true">
+      {services.map((_, i) => (
+        <button class={`svc-dot ${i === 0 ? 'svc-dot--active' : ''}`} data-target={String(i)} tabindex="-1"></button>
+      ))}
+    </div>
+
+    <!-- Bottom strip -->
+    <div class="svc-strip reveal">
+      <div class="strip-text">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"/>
+          <path d="M12 8v4l3 3"/>
+        </svg>
+        ¿No encuentras lo que buscas? Hablemos sobre soluciones personalizadas.
+      </div>
+      <a href="#contacto" class="btn-outline" style="flex-shrink:0;">Contactar Asesor</a>
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .svc-head {
+    text-align: center;
+    max-width: 640px;
+    margin: 0 auto 3rem;
+  }
+  .svc-head .section-tag { display: inline-flex; }
+
+  /* ── Tab nav ── */
+  .svc-tabs {
+    display: flex;
+    gap: 0;
+    background: var(--bg-card-solid);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 0.375rem;
+    margin-bottom: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  @media (max-width: 640px) {
+    .svc-tabs { flex-direction: column; }
+  }
+
+  .svc-tab {
+    flex: 1;
+    display: flex; align-items: center; justify-content: center; gap: 0.625rem;
+    padding: 0.75rem 1rem;
+    background: transparent; border: none;
+    border-radius: calc(var(--radius-md) - 4px);
+    cursor: pointer; font-size: 0.875rem; font-weight: 700;
+    color: var(--text-muted);
+    transition: color 0.25s, background 0.25s;
+    position: relative; z-index: 1;
+    white-space: nowrap;
+  }
+  .svc-tab:hover { color: var(--text-primary); }
+  .svc-tab--active { color: var(--text-primary); }
+
+  .svc-tab-num {
+    font-size: 0.7rem; font-weight: 900;
+    padding: 0.2rem 0.4rem; border-radius: 4px;
+    font-family: 'Plus Jakarta Sans', monospace;
+  }
+  .svc-tab-num--blue { background: rgba(79,110,247,0.15); color: var(--blue-light); }
+  .svc-tab-num--gold { background: rgba(245,158,11,0.15); color: var(--gold-light); }
+  [data-theme="light"] .svc-tab-num--blue { background: rgba(37,99,235,0.10); color: var(--blue); }
+  [data-theme="light"] .svc-tab-num--gold { background: rgba(217,119,6,0.10); color: var(--gold); }
+
+  .svc-tab-indicator {
+    position: absolute;
+    bottom: 0.375rem; left: 0.375rem;
+    height: calc(100% - 0.75rem);
+    background: var(--bg-secondary);
+    border-radius: calc(var(--radius-md) - 4px);
+    border: 1px solid var(--border);
+    transition: left 0.3s cubic-bezier(0.4,0,0.2,1), width 0.3s cubic-bezier(0.4,0,0.2,1);
+    z-index: 0;
+  }
+
+  /* ── Panels ── */
+  .svc-panels { position: relative; }
+
+  .svc-panel {
+    display: none;
+  }
+  .svc-panel--active {
+    display: block;
+    animation: panelSlide 0.4s cubic-bezier(0.4,0,0.2,1) forwards;
+  }
+  @keyframes panelSlide {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .svc-card {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    background: var(--bg-glass);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 2.5rem 2rem;
+    overflow: hidden;
+    position: relative;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+  }
+  @media (min-width: 768px) {
+    .svc-card { grid-template-columns: 1fr 1fr; gap: 3rem; padding: 3rem 2.5rem; }
+  }
+
+  /* Top border accent */
+  .svc-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  }
+  .svc-card[data-color="blue"]::before { background: var(--gradient-blue); }
+  .svc-card[data-color="gold"]::before { background: var(--gradient-gold); }
+
+  /* Tilt glow on hover */
+  .svc-card[data-color="blue"]:hover { box-shadow: var(--shadow-lg), var(--shadow-glow); border-color: rgba(79,110,247,0.3); }
+  .svc-card[data-color="gold"]:hover { box-shadow: var(--shadow-lg), var(--shadow-gold); border-color: rgba(245,158,11,0.3); }
+
+  /* Card info */
+  .svc-card-top {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 1rem;
+  }
+  .svc-num-bg {
+    font-size: 4rem; font-weight: 900;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: var(--text-primary); opacity: 0.04;
+    line-height: 1; user-select: none;
+  }
+
+  .svc-pill {
+    padding: 0.3rem 0.75rem;
+    border-radius: 100px;
+    font-size: 0.72rem; font-weight: 700;
+    letter-spacing: 0.05em; text-transform: uppercase;
+  }
+  .svc-pill--blue { background: rgba(79,110,247,0.12); border: 1px solid rgba(79,110,247,0.2); color: var(--blue-light); }
+  .svc-pill--gold { background: rgba(245,158,11,0.12); border: 1px solid rgba(245,158,11,0.2); color: var(--gold-light); }
+  [data-theme="light"] .svc-pill--blue { background: rgba(37,99,235,0.08); border-color: rgba(37,99,235,0.18); color: var(--blue); }
+  [data-theme="light"] .svc-pill--gold { background: rgba(217,119,6,0.08); border-color: rgba(217,119,6,0.18); color: var(--gold); }
+
+  .svc-title {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 900; line-height: 1.15; margin-bottom: 0.375rem;
+  }
+  .svc-subtitle {
+    font-size: 0.9375rem; font-weight: 600;
+    margin-bottom: 0.875rem; letter-spacing: 0.02em;
+  }
+  .svc-subtitle--blue { color: var(--blue-light); }
+  .svc-subtitle--gold { color: var(--gold-light); }
+  [data-theme="light"] .svc-subtitle--blue { color: var(--blue); }
+  [data-theme="light"] .svc-subtitle--gold { color: var(--gold); }
+
+  .svc-desc {
+    font-size: 0.9375rem; color: var(--text-secondary);
+    line-height: 1.72; margin-bottom: 1.5rem;
+  }
+
+  /* Stat badge */
+  .svc-stat {
+    display: inline-flex; align-items: center; gap: 0.75rem;
+    padding: 0.75rem 1.25rem;
+    border-radius: var(--radius-sm);
+    margin-bottom: 1.75rem;
+  }
+  .svc-stat--blue { background: rgba(79,110,247,0.08); border: 1px solid rgba(79,110,247,0.18); }
+  .svc-stat--gold { background: rgba(245,158,11,0.08); border: 1px solid rgba(245,158,11,0.18); }
+
+  .svc-stat-value {
+    font-size: 1.625rem; font-weight: 900;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+  .svc-stat--blue .svc-stat-value { color: var(--blue-light); }
+  .svc-stat--gold .svc-stat-value { color: var(--gold-light); }
+  [data-theme="light"] .svc-stat--blue .svc-stat-value { color: var(--blue); }
+  [data-theme="light"] .svc-stat--gold .svc-stat-value { color: var(--gold); }
+
+  .svc-stat-label {
+    font-size: 0.875rem; font-weight: 600;
+    color: var(--text-secondary);
+  }
+
+  /* CTA */
+  .svc-cta {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.8rem 1.5rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.9rem; font-weight: 700;
+    text-decoration: none;
+    transition: var(--transition);
+  }
+  .svc-cta--blue {
+    background: rgba(79,110,247,0.12); color: var(--blue-light);
+    border: 1px solid rgba(79,110,247,0.25);
+  }
+  .svc-cta--blue:hover { background: var(--gradient-blue); color: #fff; border-color: transparent; transform: translateX(4px); }
+  .svc-cta--gold {
+    background: rgba(245,158,11,0.12); color: var(--gold-light);
+    border: 1px solid rgba(245,158,11,0.25);
+  }
+  .svc-cta--gold:hover { background: var(--gradient-gold); color: #fff; border-color: transparent; transform: translateX(4px); }
+  [data-theme="light"] .svc-cta--blue { background: rgba(37,99,235,0.08); color: var(--blue); border-color: rgba(37,99,235,0.2); }
+  [data-theme="light"] .svc-cta--gold { background: rgba(217,119,6,0.08); color: var(--gold); border-color: rgba(217,119,6,0.2); }
+
+  /* Features */
+  .svc-features-wrap { position: relative; }
+  .svc-features {
+    list-style: none; padding: 0; margin: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem 1.25rem;
+    position: relative; z-index: 1;
+  }
+  @media (max-width: 480px) { .svc-features { grid-template-columns: 1fr; } }
+
+  .svc-feat {
+    display: flex; align-items: flex-start; gap: 0.6rem;
+    font-size: 0.875rem; color: var(--text-secondary);
+    line-height: 1.45;
+    animation: featIn 0.35s ease both;
+    animation-delay: calc(var(--fi) * 0.06s);
+  }
+  @keyframes featIn {
+    from { opacity: 0; transform: translateX(-8px); }
+    to   { opacity: 1; transform: translateX(0); }
+  }
+
+  .svc-feat-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    flex-shrink: 0; margin-top: 0.45em;
+  }
+  .svc-feat-dot--blue { background: var(--blue-light); box-shadow: 0 0 6px var(--blue); }
+  .svc-feat-dot--gold { background: var(--gold-light); box-shadow: 0 0 6px var(--gold); }
+  [data-theme="light"] .svc-feat-dot--blue { background: var(--blue); }
+  [data-theme="light"] .svc-feat-dot--gold { background: var(--gold); }
+
+  /* Decorative hex */
+  .svc-bg-shape {
+    position: absolute; bottom: -30px; right: -30px;
+    width: 200px; height: 200px;
+    pointer-events: none; z-index: 0;
+  }
+  .svc-bg-shape--blue { color: var(--blue); opacity: 0.05; }
+  .svc-bg-shape--gold { color: var(--gold); opacity: 0.05; }
+
+  /* Progress dots */
+  .svc-dots {
+    display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+    margin-top: 1.25rem;
+  }
+  .svc-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--border); border: none; cursor: pointer;
+    transition: background 0.25s, width 0.25s, border-radius 0.25s;
+  }
+  .svc-dot--active { width: 24px; border-radius: 4px; background: var(--blue); }
+
+  /* Strip */
+  .svc-strip {
+    display: flex;
+    align-items: center; justify-content: space-between;
+    gap: 1.5rem; flex-wrap: wrap;
+    padding: 1.25rem 1.75rem;
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    margin-top: 2rem;
+  }
+  .strip-text {
+    display: flex; align-items: center; gap: 0.75rem;
+    font-size: 0.9375rem; font-weight: 600; color: var(--text-secondary);
+  }
+  .strip-text svg { flex-shrink: 0; color: var(--gold-light); }
+  [data-theme="light"] .strip-text svg { color: var(--gold); }
+</style>
+
+<script>
+  const tabs   = document.querySelectorAll<HTMLButtonElement>('.svc-tab');
+  const panels = document.querySelectorAll<HTMLElement>('.svc-panel');
+  const dots   = document.querySelectorAll<HTMLButtonElement>('.svc-dot');
+  const indicator = document.querySelector<HTMLElement>('.svc-tab-indicator');
+
+  function activateTab(idx: number) {
+    tabs.forEach((t, i) => {
+      t.classList.toggle('svc-tab--active', i === idx);
+      t.setAttribute('aria-selected', String(i === idx));
+    });
+    panels.forEach((p, i) => {
+      p.classList.toggle('svc-panel--active', i === idx);
+      p.hidden = i !== idx;
+    });
+    dots.forEach((d, i) => d.classList.toggle('svc-dot--active', i === idx));
+    updateIndicator(idx);
+  }
+
+  function updateIndicator(idx: number) {
+    if (!indicator) return;
+    const tab = tabs[idx];
+    if (!tab) return;
+    const parentRect = tab.closest('.svc-tabs')!.getBoundingClientRect();
+    const tabRect = tab.getBoundingClientRect();
+    indicator.style.left = (tabRect.left - parentRect.left + 6) + 'px';
+    indicator.style.width = (tabRect.width - 12) + 'px';
+  }
+
+  tabs.forEach((tab, i) => tab.addEventListener('click', () => activateTab(i)));
+  dots.forEach((dot, i) => dot.addEventListener('click', () => activateTab(i)));
+
+  /* 3D tilt on mouse move */
+  document.querySelectorAll<HTMLElement>('.svc-card').forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width  - 0.5;
+      const y = (e.clientY - rect.top)  / rect.height - 0.5;
+      card.style.transform = `perspective(800px) rotateX(${-y*5}deg) rotateY(${x*5}deg) translateZ(4px)`;
+    });
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = '';
+    });
+  });
+
+  /* Set initial indicator on load */
+  window.addEventListener('DOMContentLoaded', () => updateIndicator(0));
+  window.addEventListener('resize', () => {
+    const active = Array.from(tabs).findIndex(t => t.classList.contains('svc-tab--active'));
+    updateIndicator(active >= 0 ? active : 0);
+  });
+</script>

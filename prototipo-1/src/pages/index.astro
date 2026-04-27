@@ -1,0 +1,45 @@
+---
+import Layout from '../layouts/Layout.astro';
+import CursorFollower from '../components/CursorFollower.astro';
+import Header        from '../components/Header.astro';
+import Hero          from '../components/Hero.astro';
+import Clients       from '../components/Clients.astro';
+import Stats         from '../components/Stats.astro';
+import Values        from '../components/Values.astro';
+import About         from '../components/About.astro';
+import Services      from '../components/Services.astro';
+import Location      from '../components/Location.astro';
+import Training      from '../components/Training.astro';
+import MissionVision from '../components/MissionVision.astro';
+import QuickQuote    from '../components/QuickQuote.astro';
+import Testimonials  from '../components/Testimonials.astro';
+import Contact       from '../components/Contact.astro';
+import Footer        from '../components/Footer.astro';
+import ChatBot       from '../components/ChatBot.astro';
+---
+
+<Layout
+  title="Quality BOLCA | Aseguramiento de Calidad Industrial"
+  description="Más de 16 años brindando servicios de aseguramiento de calidad, ingenieros residentes y capacitación industrial. ISO 9001:2015. Jesús María, Aguascalientes."
+>
+  <CursorFollower />
+  <Header />
+
+  <main id="main-content">
+    <Hero />
+    <Clients />
+    <Stats />
+    <Values />
+    <About />
+    <Services />
+    <Location />
+    <Training />
+    <MissionVision />
+    <QuickQuote />
+    <Testimonials />
+    <Contact />
+  </main>
+
+  <Footer />
+  <ChatBot />
+</Layout>

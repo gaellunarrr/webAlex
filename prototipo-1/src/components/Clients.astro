@@ -1,0 +1,141 @@
+---
+const clients = [
+  { name: 'Honda',          logo: 'img/Honda-Logo.png' },
+  { name: 'Tachi-S',        logo: 'img/Tachi-s-Logo.png' },
+  { name: 'Edgewell',       logo: 'img/Edgewell-Logo.png' },
+  { name: 'Siemens',        logo: 'img/Siemens-Logo.png' },
+  { name: 'General Motors', logo: 'img/General-Motors-GM-Logo.png' },
+  { name: 'Yutaka',         logo: 'img/Yutaka-Logo.png' },
+  { name: 'Yazaki',         logo: 'img/Yazaki-Logo.png' },
+  { name: 'APTIV',          logo: 'img/Aptiv-Logo.png' },
+];
+---
+
+<section id="clientes" class="clients-section" aria-label="Clientes de Quality BOLCA">
+  <div class="clients-inner container">
+    <p class="clients-label">Empresas que confían en nosotros</p>
+  </div>
+
+  <!-- Marquee track -->
+  <div class="marquee-wrap" aria-hidden="true">
+    <ul class="marquee-track" role="list">
+      {clients.map(c => (
+        <li class="marquee-item">
+          <img src={c.logo} alt={c.name} class="client-logo-img" loading="lazy" decoding="async" />
+        </li>
+      ))}
+      {/* Duplicate for seamless infinite loop */}
+      {clients.map(c => (
+        <li class="marquee-item" aria-hidden="true">
+          <img src={c.logo} alt="" class="client-logo-img" loading="lazy" decoding="async" />
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <!-- Accessible list for screen readers / crawlers -->
+  <ul class="sr-only" aria-label="Lista de clientes principales">
+    {clients.map(c => <li>{c.name}</li>)}
+  </ul>
+</section>
+
+<style>
+  .clients-section {
+    padding-block: 2.25rem;
+    background: var(--bg-secondary);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* Fade edges */
+  .clients-section::before,
+  .clients-section::after {
+    content: '';
+    position: absolute;
+    top: 0; bottom: 0;
+    width: 100px;
+    z-index: 2;
+    pointer-events: none;
+  }
+  .clients-section::before {
+    left: 0;
+    background: linear-gradient(to right, var(--bg-secondary), transparent);
+  }
+  .clients-section::after {
+    right: 0;
+    background: linear-gradient(to left, var(--bg-secondary), transparent);
+  }
+
+  .clients-inner { margin-bottom: 1.375rem; }
+  .clients-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-align: center;
+  }
+
+  /* Marquee */
+  .marquee-track {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    padding: 0; margin: 0;
+    width: max-content;
+    animation: marquee 30s linear infinite;
+  }
+
+  @media (hover: hover) {
+    .marquee-wrap:hover .marquee-track { animation-play-state: paused; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-track {
+      animation: none;
+      flex-wrap: wrap;
+      width: 100%;
+      justify-content: center;
+    }
+    .marquee-item[aria-hidden="true"] { display: none; }
+  }
+
+  .marquee-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-inline: 2.75rem;
+    border-right: 1px solid var(--border);
+    min-width: 120px;
+  }
+  .marquee-item:last-child { border-right: none; }
+
+  /* Logos – monochrome treatment for consistency */
+  .client-logo-img {
+    height: 34px;
+    width: auto;
+    max-width: 110px;
+    object-fit: contain;
+    display: block;
+    /* White on dark background */
+    filter: brightness(0) invert(1);
+    opacity: 0.45;
+    transition: opacity 0.3s ease, filter 0.3s ease;
+    user-select: none;
+    pointer-events: none;
+  }
+  .marquee-item:hover .client-logo-img {
+    opacity: 0.85;
+  }
+
+  /* Dark-on-light for light theme */
+  :root[data-theme="light"] .client-logo-img {
+    filter: brightness(0);
+    opacity: 0.50;
+  }
+  :root[data-theme="light"] .marquee-item:hover .client-logo-img {
+    opacity: 0.8;
+  }
+</style>

@@ -1,0 +1,225 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonical?: string;
+}
+
+const {
+  title = 'Quality BOLCA | Aseguramiento de Calidad Industrial',
+  description = 'Más de 16 años brindando servicios de aseguramiento de calidad, ingenieros residentes y capacitación industrial. Certificados ISO 9001:2015. Jesús María, Aguascalientes, México.',
+  canonical = 'https://qualitybolca.com',
+} = Astro.props;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': ['Organization', 'LocalBusiness'],
+      '@id': 'https://qualitybolca.com/#organization',
+      name: 'Quality BOLCA',
+      alternateName: 'QB Quality BOLCA',
+      url: 'https://qualitybolca.com',
+      logo: 'https://qualitybolca.com/img/logo.png',
+      image: 'https://qualitybolca.com/img/logo.png',
+      description,
+      telephone: '+52-449-273-4847',
+      email: 'infoags@qualitybolca.com',
+      foundingDate: '2008',
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: 'Carretera Paso Blanco #300',
+        addressLocality: 'Jesús María',
+        addressRegion: 'Aguascalientes',
+        postalCode: '20908',
+        addressCountry: 'MX',
+      },
+      geo: {
+        '@type': 'GeoCoordinates',
+        latitude: '21.9474',
+        longitude: '-102.3283',
+      },
+      openingHoursSpecification: [
+        {
+          '@type': 'OpeningHoursSpecification',
+          dayOfWeek: ['Monday','Tuesday','Wednesday','Thursday','Friday'],
+          opens: '08:00',
+          closes: '18:00',
+        },
+      ],
+      sameAs: [
+        'https://www.linkedin.com/company/quality-bolca',
+        'https://grupobolca.com',
+      ],
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: 'Servicios de Aseguramiento de Calidad',
+        itemListElement: [
+          {
+            '@type': 'Offer',
+            itemOffered: {
+              '@type': 'Service',
+              name: 'Aseguramiento de Calidad',
+              description: 'Inspección de recibo, control en línea y auditorías de producto.',
+            },
+          },
+          {
+            '@type': 'Offer',
+            itemOffered: {
+              '@type': 'Service',
+              name: 'Ingenieros Residentes',
+              description: 'Ingenieros de calidad asignados in-situ en instalaciones del cliente.',
+            },
+          },
+          {
+            '@type': 'Offer',
+            itemOffered: {
+              '@type': 'Service',
+              name: 'Capacitación Industrial',
+              description: 'Programas de formación básica, habilidades blandas y técnicas avanzadas.',
+            },
+          },
+        ],
+      },
+    },
+    {
+      '@type': 'WebSite',
+      '@id': 'https://qualitybolca.com/#website',
+      url: 'https://qualitybolca.com',
+      name: 'Quality BOLCA',
+      description,
+      publisher: { '@id': 'https://qualitybolca.com/#organization' },
+      inLanguage: 'es-MX',
+    },
+    {
+      '@type': 'WebPage',
+      '@id': `${canonical}#webpage`,
+      url: canonical,
+      name: title,
+      isPartOf: { '@id': 'https://qualitybolca.com/#website' },
+      about: { '@id': 'https://qualitybolca.com/#organization' },
+      description,
+      inLanguage: 'es-MX',
+    },
+  ],
+};
+---
+
+<!doctype html>
+<html lang="es-MX" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Primary Meta -->
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="keywords" content="aseguramiento de calidad, ingenieros residentes, capacitación industrial, inspección de calidad, ISO 9001, auditoría de calidad, Aguascalientes, Mexico, Quality BOLCA" />
+    <meta name="robots" content="index, follow" />
+    <meta name="author" content="Quality BOLCA" />
+    <link rel="canonical" href={canonical} />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content="/img/logo.png" />
+    <meta property="og:locale" content="es_MX" />
+    <meta property="og:site_name" content="Quality BOLCA" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content="/img/logo.png" />
+
+    <!-- Theme / PWA -->
+    <meta name="theme-color" content="#050816" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f4f7ff" media="(prefers-color-scheme: light)" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@700;800;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+
+  <body>
+    <!-- Accessibility: skip navigation -->
+    <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
+    <slot />
+
+    <script>
+      import Lenis from 'lenis';
+
+      /* ── Theme: apply saved preference immediately ── */
+      const html = document.documentElement;
+      const saved = localStorage.getItem('qb-theme') ||
+        (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      html.setAttribute('data-theme', saved);
+
+      /* ── Lenis smooth scroll ── */
+      const lenis = new Lenis({
+        duration: 1.3,
+        easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        smoothWheel: true,
+      });
+
+      function raf(time: number) {
+        lenis.raf(time);
+        requestAnimationFrame(raf);
+      }
+      requestAnimationFrame(raf);
+
+      /* ── Scroll Reveal ── */
+      function activateEl(el: Element) {
+        el.classList.add('visible');
+      }
+
+      function isInViewport(el: Element) {
+        const r = el.getBoundingClientRect();
+        return r.top < window.innerHeight * 0.95 && r.bottom > 0;
+      }
+
+      const revealSelectors = '.reveal, .reveal-left, .reveal-right, .stagger-children';
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              activateEl(entry.target);
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.08, rootMargin: '0px 0px -20px 0px' }
+      );
+
+      /* Run after first paint so elements are positioned */
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          document.querySelectorAll(revealSelectors).forEach((el) => {
+            if (isInViewport(el)) {
+              activateEl(el);
+            } else {
+              observer.observe(el);
+            }
+          });
+        });
+      });
+    </script>
+  </body>
+</html>

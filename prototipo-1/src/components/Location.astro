@@ -1,0 +1,616 @@
+---
+const offices = [
+  { state: 'Aguascalientes', stateCode: 'AGU', label: 'Sede Principal', address: 'Carretera Paso Blanco #300, Tepetates CP 20908, Jesús María', phone: '(449) 273 4847', color: 'blue' },
+  { state: 'Querétaro',      stateCode: 'QUE', label: 'Oficina Querétaro', address: 'Av. Luis Vega y Monroy #322, Santiago de Querétaro', phone: null, color: 'gold' },
+  { state: 'Coahuila',       stateCode: 'COA', label: 'Oficina Saltillo',  address: 'Blvd. Isidro López Zertuche #3054-3, Saltillo', phone: null, color: 'blue' },
+  { state: 'Guanajuato',     stateCode: 'GUA', label: 'Oficina Celaya',    address: 'Eje M. J. Clouthier #272, local 3, Celaya', phone: null, color: 'gold' },
+  { state: 'Guanajuato',     stateCode: 'GUA', label: 'Oficina Irapuato',  address: 'Av. de los Insurgentes #2604, Local B 6, Irapuato', phone: null, color: 'blue' },
+];
+
+// All states where QB has presence (coverage + offices)
+const activeStates = ['AGU','CHH','COA','GUA','JAL','NLE','QUE','SIN','SLP','TAM','ZAC'];
+---
+
+<section id="ubicacion" class="section-py loc-section" aria-label="Cobertura nacional Quality BOLCA">
+  <div class="container">
+
+    <!-- Heading -->
+    <div class="loc-head reveal">
+      <span class="section-tag">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/>
+          <circle cx="12" cy="10" r="3"/>
+        </svg>
+        Cobertura Nacional
+      </span>
+      <h2 class="section-title">Presencia en todo <span class="gradient-text">México</span></h2>
+      <p class="section-desc">
+        Con 5 oficinas estratégicas y cobertura activa en 11 estados, llevamos la calidad
+        directamente a donde la industria lo necesita.
+      </p>
+    </div>
+
+    <!-- Map + offices grid -->
+    <div class="loc-layout reveal">
+
+      <!-- Interactive map -->
+      <div class="map-wrap" aria-label="Mapa interactivo de México">
+        <div class="map-stats">
+          <div class="map-stat">
+            <span class="map-stat-value">11</span>
+            <span class="map-stat-label">Estados activos</span>
+          </div>
+          <div class="map-stat-divider" aria-hidden="true"></div>
+          <div class="map-stat">
+            <span class="map-stat-value">5</span>
+            <span class="map-stat-label">Oficinas</span>
+          </div>
+          <div class="map-stat-divider" aria-hidden="true"></div>
+          <div class="map-stat">
+            <span class="map-stat-value">16+</span>
+            <span class="map-stat-label">Años</span>
+          </div>
+        </div>
+
+        <div class="map-container" id="map-container">
+          <svg id="mexico-map" viewBox="0 0 960 600" preserveAspectRatio="xMidYMid meet"
+               role="img" aria-label="Mapa de México con estados activos de Quality BOLCA">
+            <title>Mapa de cobertura Quality BOLCA en México</title>
+            <!-- States rendered by JS -->
+          </svg>
+
+          <!-- Tooltip -->
+          <div class="map-tooltip" id="map-tooltip" role="tooltip" aria-live="polite" hidden>
+            <div class="tooltip-state-name" id="tt-name"></div>
+            <div class="tooltip-status" id="tt-status"></div>
+          </div>
+        </div>
+
+        <!-- Legend -->
+        <div class="map-legend">
+          <div class="legend-item">
+            <span class="legend-dot legend-dot--active"></span>
+            <span>Estado con cobertura activa</span>
+          </div>
+          <div class="legend-item">
+            <span class="legend-dot legend-dot--office"></span>
+            <span>Con oficina física</span>
+          </div>
+          <div class="legend-item">
+            <span class="legend-dot legend-dot--none"></span>
+            <span>Sin cobertura actual</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Offices list -->
+      <div class="offices-wrap">
+        <h3 class="offices-title">Nuestras oficinas</h3>
+        <ul class="offices-list" aria-label="Lista de oficinas">
+          {offices.map((o, i) => (
+            <li class={`office-card office-card--${o.color}`} data-state={o.stateCode} style={`--i:${i}`}>
+              <div class="office-card-top">
+                <div class={`office-pin office-pin--${o.color}`} aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                  </svg>
+                </div>
+                <div class="office-info">
+                  <span class="office-label">{o.label}</span>
+                  <span class="office-state">{o.state}</span>
+                </div>
+              </div>
+              <p class="office-address">{o.address}</p>
+              {o.phone && (
+                <a href={`tel:+52${o.phone.replace(/\D/g,'')}`} class="office-phone">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.24 1.16 2 2 0 012.21 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.18 6.18l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/>
+                  </svg>
+                  {o.phone}
+                </a>
+              )}
+            </li>
+          ))}
+        </ul>
+
+        <a href="#contacto" class="offices-cta btn-primary" style="margin-top:1.5rem; display:inline-flex; align-items:center; gap:0.5rem;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/>
+            <circle cx="12" cy="10" r="3"/>
+          </svg>
+          ¿Trabajamos cerca de ti?
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<style>
+  .loc-head {
+    max-width: 600px;
+    margin-bottom: 3rem;
+  }
+
+  .loc-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+  @media (min-width: 1024px) {
+    .loc-layout { grid-template-columns: 1.4fr 1fr; gap: 3rem; align-items: start; }
+  }
+
+  /* ── Map container ── */
+  .map-wrap {
+    display: flex; flex-direction: column; gap: 1rem;
+  }
+
+  .map-stats {
+    display: flex; align-items: center; gap: 0; justify-content: flex-start;
+    background: var(--bg-card-solid);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 0.75rem 1.25rem;
+    width: fit-content;
+    gap: 0;
+  }
+  .map-stat {
+    display: flex; flex-direction: column; gap: 0.1rem;
+    padding: 0 1.25rem;
+  }
+  .map-stat:first-child { padding-left: 0; }
+  .map-stat-value {
+    font-size: 1.375rem; font-weight: 900;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: var(--blue-light); line-height: 1;
+  }
+  [data-theme="light"] .map-stat-value { color: var(--blue); }
+  .map-stat-label { font-size: 0.72rem; font-weight: 600; color: var(--text-muted); line-height: 1.2; }
+  .map-stat-divider {
+    width: 1px; height: 32px;
+    background: var(--border); flex-shrink: 0;
+  }
+
+  .map-container {
+    position: relative;
+    background: var(--bg-card-solid);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    padding: 1.25rem;
+    min-height: 320px;
+  }
+
+  #mexico-map {
+    width: 100%; height: auto;
+    display: block;
+  }
+
+  /* State path styles (applied by JS) */
+  :global(.state-path) {
+    stroke: var(--bg-secondary);
+    stroke-width: 1.5;
+    transition: filter 0.2s, opacity 0.2s;
+    cursor: default;
+  }
+  :global(.state-path--inactive) {
+    fill: rgba(79,110,247,0.06);
+    stroke: rgba(79,110,247,0.12);
+  }
+  [data-theme="light"] :global(.state-path--inactive) {
+    fill: rgba(37,99,235,0.04);
+    stroke: rgba(37,99,235,0.12);
+  }
+  :global(.state-path--active) {
+    fill: rgba(79,110,247,0.22);
+    stroke: rgba(79,110,247,0.5);
+    cursor: pointer;
+  }
+  :global(.state-path--active:hover) {
+    fill: rgba(79,110,247,0.38);
+    filter: drop-shadow(0 0 8px rgba(79,110,247,0.4));
+  }
+  :global(.state-path--office) {
+    fill: rgba(245,158,11,0.25);
+    stroke: rgba(245,158,11,0.6);
+    cursor: pointer;
+  }
+  :global(.state-path--office:hover) {
+    fill: rgba(245,158,11,0.42);
+    filter: drop-shadow(0 0 10px rgba(245,158,11,0.45));
+  }
+  [data-theme="light"] :global(.state-path--active)  { fill: rgba(37,99,235,0.15); stroke: rgba(37,99,235,0.4); }
+  [data-theme="light"] :global(.state-path--office)  { fill: rgba(217,119,6,0.15); stroke: rgba(217,119,6,0.4); }
+
+  /* Office dots on map */
+  :global(.office-dot) {
+    fill: #f59e0b;
+    stroke: #fff;
+    stroke-width: 2;
+    animation: office-pulse 2s ease-in-out infinite;
+    cursor: pointer;
+  }
+  @keyframes office-pulse {
+    0%,100% { r: 5; opacity: 1; }
+    50% { r: 7; opacity: 0.7; }
+  }
+  :global(.office-dot-ring) {
+    fill: none;
+    stroke: #f59e0b;
+    stroke-width: 1.5;
+    opacity: 0.4;
+    animation: ring-expand 2s ease-out infinite;
+  }
+  @keyframes ring-expand {
+    0% { r: 7; opacity: 0.5; }
+    100% { r: 18; opacity: 0; }
+  }
+
+  /* Tooltip */
+  .map-tooltip {
+    position: absolute;
+    background: var(--bg-card-solid);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 0.5rem 0.875rem;
+    pointer-events: none;
+    z-index: 10;
+    box-shadow: var(--shadow-md);
+    font-size: 0.8125rem;
+    max-width: 220px;
+    transform: translate(-50%, -110%);
+  }
+  .map-tooltip[hidden] { display: none; }
+  .tooltip-state-name { font-weight: 800; color: var(--text-primary); margin-bottom: 0.15rem; }
+  .tooltip-status { color: var(--text-muted); font-size: 0.75rem; }
+
+  /* Legend */
+  .map-legend {
+    display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem;
+    padding: 0.75rem 0;
+  }
+  .legend-item {
+    display: flex; align-items: center; gap: 0.4rem;
+    font-size: 0.78rem; color: var(--text-muted);
+  }
+  .legend-dot {
+    width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0;
+  }
+  .legend-dot--active { background: rgba(79,110,247,0.55); border: 1.5px solid rgba(79,110,247,0.8); }
+  .legend-dot--office { background: rgba(245,158,11,0.55); border: 1.5px solid rgba(245,158,11,0.8); }
+  .legend-dot--none   { background: rgba(79,110,247,0.06); border: 1.5px solid rgba(79,110,247,0.15); }
+
+  /* ── Offices list ── */
+  .offices-title {
+    font-size: 1.125rem; font-weight: 800;
+    margin-bottom: 1rem;
+  }
+  .offices-list {
+    list-style: none; padding: 0; margin: 0;
+    display: flex; flex-direction: column; gap: 0.75rem;
+  }
+
+  .office-card {
+    padding: 1rem 1.125rem;
+    background: var(--bg-card-solid);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    transition: var(--transition);
+    animation: officeIn 0.4s ease both;
+    animation-delay: calc(var(--i) * 0.08s);
+  }
+  @keyframes officeIn {
+    from { opacity: 0; transform: translateX(12px); }
+    to   { opacity: 1; transform: translateX(0); }
+  }
+  .office-card:hover { transform: translateX(4px); }
+  .office-card--blue:hover { border-color: rgba(79,110,247,0.35); box-shadow: var(--shadow-glow); }
+  .office-card--gold:hover { border-color: rgba(245,158,11,0.35); box-shadow: var(--shadow-gold); }
+  .office-card.highlighted {
+    border-color: rgba(245,158,11,0.5);
+    background: rgba(245,158,11,0.06);
+  }
+
+  .office-card-top {
+    display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.5rem;
+  }
+  .office-pin {
+    width: 32px; height: 32px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .office-pin--blue { background: rgba(79,110,247,0.12); color: var(--blue-light); }
+  .office-pin--gold { background: rgba(245,158,11,0.12); color: var(--gold-light); }
+  [data-theme="light"] .office-pin--blue { background: rgba(37,99,235,0.10); color: var(--blue); }
+  [data-theme="light"] .office-pin--gold { background: rgba(217,119,6,0.10); color: var(--gold); }
+
+  .office-info { display: flex; flex-direction: column; gap: 0.1rem; }
+  .office-label { font-size: 0.875rem; font-weight: 800; color: var(--text-primary); line-height: 1.2; }
+  .office-state { font-size: 0.75rem; font-weight: 600; color: var(--text-muted); }
+
+  .office-address {
+    font-size: 0.8125rem; color: var(--text-secondary); line-height: 1.5;
+    padding-left: calc(32px + 0.75rem);
+  }
+  .office-phone {
+    display: inline-flex; align-items: center; gap: 0.35rem;
+    font-size: 0.8125rem; font-weight: 600; color: var(--blue-light);
+    text-decoration: none; margin-top: 0.375rem;
+    padding-left: calc(32px + 0.75rem);
+    transition: color 0.2s;
+  }
+  .office-phone:hover { color: var(--blue); }
+  [data-theme="light"] .office-phone { color: var(--blue); }
+</style>
+
+<script type="module" is:inline>
+  // Map from NAME_1 (in deldersveld dataset) → our internal code
+  const NAME_TO_CODE = {
+    'Aguascalientes':'AGU','Baja California':'BCN','Baja California Sur':'BCS',
+    'Campeche':'CAM','Chiapas':'CHP','Chihuahua':'CHH','Distrito Federal':'CMX',
+    'Ciudad de México':'CMX','Coahuila de Zaragoza':'COA','Coahuila':'COA',
+    'Colima':'COL','Durango':'DUR','Guanajuato':'GUA','Guerrero':'GRO',
+    'Hidalgo':'HID','Jalisco':'JAL','México':'MEX','Michoacán de Ocampo':'MIC',
+    'Michoacán':'MIC','Morelos':'MOR','Nayarit':'NAY','Nuevo León':'NLE',
+    'Oaxaca':'OAX','Puebla':'PUE','Querétaro de Arteaga':'QUE','Querétaro':'QUE',
+    'Quintana Roo':'ROO','San Luis Potosí':'SLP','Sinaloa':'SIN','Sonora':'SON',
+    'Tabasco':'TAB','Tamaulipas':'TAM','Tlaxcala':'TLA','Veracruz de Ignacio de la Llave':'VER',
+    'Veracruz':'VER','Yucatán':'YUC','Zacatecas':'ZAC'
+  };
+
+  const CODE_TO_NAME = {
+    AGU:'Aguascalientes', BCN:'Baja California', BCS:'Baja California Sur',
+    CAM:'Campeche', CHP:'Chiapas', CHH:'Chihuahua', CMX:'Ciudad de México',
+    COA:'Coahuila', COL:'Colima', DUR:'Durango', GUA:'Guanajuato',
+    GRO:'Guerrero', HID:'Hidalgo', JAL:'Jalisco', MEX:'Estado de México',
+    MIC:'Michoacán', MOR:'Morelos', NAY:'Nayarit', NLE:'Nuevo León',
+    OAX:'Oaxaca', PUE:'Puebla', QUE:'Querétaro', ROO:'Quintana Roo',
+    SLP:'San Luis Potosí', SIN:'Sinaloa', SON:'Sonora', TAB:'Tabasco',
+    TAM:'Tamaulipas', TLA:'Tlaxcala', VER:'Veracruz', YUC:'Yucatán', ZAC:'Zacatecas'
+  };
+
+  const ACTIVE = new Set(['AGU','CHH','COA','GUA','JAL','NLE','QUE','SIN','SLP','TAM','ZAC']);
+  const OFFICES_STATES = new Set(['AGU','QUE','COA','GUA']);
+  const HASC_MAP = {
+    AG:'AGU',BC:'BCN',BS:'BCS',CM:'CAM',CS:'CHP',CH:'CHH',DF:'CMX',
+    CO:'COA',CL:'COL',DG:'DUR',GT:'GUA',GR:'GRO',HG:'HID',JA:'JAL',
+    ME:'MEX',MI:'MIC',MO:'MOR',NA:'NAY',NL:'NLE',OA:'OAX',PU:'PUE',
+    QT:'QUE',QR:'ROO',SL:'SLP',SI:'SIN',SO:'SON',TB:'TAB',TM:'TAM',
+    TL:'TLA',VE:'VER',YU:'YUC',ZA:'ZAC'
+  };
+
+  function getCode(feature) {
+    const p = feature.properties || {};
+    if (p.NAME_1) return NAME_TO_CODE[p.NAME_1] || p.NAME_1;
+    if (p.name) return NAME_TO_CODE[p.name] || p.name;
+    if (p.HASC_1) return HASC_MAP[p.HASC_1.split('.')[1]] || p.HASC_1;
+    if (p.hasc && p.hasc.includes('.')) return HASC_MAP[p.hasc.split('.')[1]] || p.hasc;
+    return String(feature.id || '');
+  }
+
+  /* Minimal topojson feature decoder — no library needed */
+  function topoFeature(topology, object) {
+    const scale = topology.transform ? topology.transform.scale : [1, 1];
+    const translate = topology.transform ? topology.transform.translate : [0, 0];
+
+    function decodeArcs(indices) {
+      const coords = [];
+      indices.forEach(idx => {
+        const arcIdx = idx < 0 ? ~idx : idx;
+        let x = 0, y = 0;
+        const arcPoints = topology.arcs[arcIdx].map(pt => {
+          x += pt[0]; y += pt[1];
+          return [x * scale[0] + translate[0], y * scale[1] + translate[1]];
+        });
+        if (idx < 0) arcPoints.reverse();
+        
+        arcPoints.forEach(pt => coords.push(pt));
+        if (coords.length) coords.pop(); // remove last duplicated point between arcs
+      });
+      if (coords.length) coords.push(coords[0]); // close ring
+      return coords;
+    }
+
+    function convertGeom(geom) {
+      if (!geom) return null;
+      if (geom.type === 'Polygon') {
+        return { type:'Polygon', coordinates: geom.arcs.map(decodeArcs) };
+      }
+      if (geom.type === 'MultiPolygon') {
+        return { type:'MultiPolygon', coordinates: geom.arcs.map(a => a.map(decodeArcs)) };
+      }
+      return geom;
+    }
+
+    return {
+      type: 'FeatureCollection',
+      features: object.geometries.map(geom => ({
+        type: 'Feature',
+        id: geom.id,
+        properties: geom.properties || {},
+        geometry: convertGeom(geom)
+      }))
+    };
+  }
+
+  /* Minimal Mercator projection + SVG path generator */
+  function mercatorProject(lon, lat, params) {
+    const { minLon, mercMax, scale, xOffset, yOffset } = params;
+    const x = (lon - minLon) * scale + xOffset;
+    const merc = Math.log(Math.tan(Math.PI/4 + lat * Math.PI/360)) * 180 / Math.PI;
+    const y = (mercMax - merc) * scale + yOffset;
+    return [x, y];
+  }
+
+  function coordsToPath(coords, project) {
+    return coords.map((pt, i) => {
+      const [x, y] = project(pt[0], pt[1]);
+      return (i === 0 ? 'M' : 'L') + x.toFixed(1) + ',' + y.toFixed(1);
+    }).join(' ') + ' Z';
+  }
+
+  function featureToSVGPath(feature, project) {
+    const geom = feature.geometry;
+    if (!geom) return '';
+    const rings = geom.type === 'Polygon'
+      ? geom.coordinates
+      : geom.type === 'MultiPolygon'
+        ? geom.coordinates.flat()
+        : [];
+    return rings.map(ring => coordsToPath(ring, project)).join(' ');
+  }
+
+  function centroidOf(feature, project) {
+    const geom = feature.geometry;
+    if (!geom) return null;
+    const allPts = (geom.type === 'Polygon' ? [geom.coordinates[0]] : geom.coordinates.map(p => p[0])).flat();
+    if (!allPts.length) return null;
+    let sumX = 0, sumY = 0;
+    allPts.forEach(pt => { const [x,y] = project(pt[0], pt[1]); sumX += x; sumY += y; });
+    return [sumX / allPts.length, sumY / allPts.length];
+  }
+
+  async function initMap() {
+    const svg = document.getElementById('mexico-map');
+    if (!svg) return;
+
+    // Loading indicator
+    svg.innerHTML = '<text x="480" y="300" text-anchor="middle" fill="var(--text-muted)" font-size="14" font-family="inherit">Cargando mapa...</text>';
+
+    try {
+      const data = await fetch(
+        '/mx-states.json'
+      ).then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); });
+
+      const objKey = Object.keys(data.objects)[0];
+      const fc = topoFeature(data, data.objects[objKey]);
+      const features = fc.features.filter(f => f.geometry !== null && f.properties.name !== null);
+
+      // Compute bounding box in geographic coordinates
+      let minLon=Infinity, maxLon=-Infinity, minLat=Infinity, maxLat=-Infinity;
+      features.forEach(f => {
+        const geom = f.geometry;
+        if (!geom) return;
+        const rings = geom.type==='Polygon' ? geom.coordinates : geom.coordinates.flat();
+        rings.forEach(ring => ring.forEach(([lon, lat]) => {
+          if (lon < minLon) minLon=lon; if (lon > maxLon) maxLon=lon;
+          if (lat < minLat) minLat=lat; if (lat > maxLat) maxLat=lat;
+        }));
+      });
+
+      // Compute Mercator scale/translate to fit 960×600
+      const W = 960, H = 600, PAD = 20;
+      const latToMerc = lat => Math.log(Math.tan(Math.PI/4 + lat * Math.PI/360)) * 180 / Math.PI;
+      const mercMin = latToMerc(minLat), mercMax = latToMerc(maxLat);
+      const scaleX = (W - 2*PAD) / (maxLon - minLon);
+      const scaleY = (H - 2*PAD) / (mercMax - mercMin);
+      const scale = Math.min(scaleX, scaleY);
+      
+      const xOffset = (W - (maxLon - minLon)*scale) / 2;
+      const yOffset = (H - (mercMax - mercMin)*scale) / 2;
+      const params = { minLon, mercMax, scale, xOffset, yOffset };
+
+      const project = (lon, lat) => mercatorProject(lon, lat, params);
+
+      // Clear and render
+      svg.innerHTML = '';
+      const ns = 'http://www.w3.org/2000/svg';
+
+      features.forEach(f => {
+        const code = getCode(f);
+        const d = featureToSVGPath(f, project);
+        if (!d) return;
+        const path = document.createElementNS(ns, 'path');
+        path.setAttribute('d', d);
+        path.setAttribute('data-code', code);
+        if (OFFICES_STATES.has(code))     path.setAttribute('class', 'state-path state-path--office');
+        else if (ACTIVE.has(code))        path.setAttribute('class', 'state-path state-path--active');
+        else                              path.setAttribute('class', 'state-path state-path--inactive');
+
+        path.addEventListener('mouseenter', e => {
+          const name = CODE_TO_NAME[code] || code;
+          const label = OFFICES_STATES.has(code) ? 'Con oficina QB'
+                      : ACTIVE.has(code) ? 'Cobertura activa QB'
+                      : 'Sin cobertura actual';
+          showTooltip(e, name, label);
+          highlightOfficeCard(code);
+        });
+        path.addEventListener('mousemove', moveTooltip);
+        path.addEventListener('mouseleave', () => { hideTooltip(); unhighlightOfficeCards(); });
+        svg.appendChild(path);
+      });
+
+      // Office pulse dots
+      const seen = new Set();
+      features.forEach(f => {
+        const code = getCode(f);
+        if (!OFFICES_STATES.has(code) || seen.has(code)) return;
+        seen.add(code);
+        const c = centroidOf(f, project);
+        if (!c || isNaN(c[0])) return;
+
+        const ring = document.createElementNS(ns, 'circle');
+        ring.setAttribute('class', 'office-dot-ring');
+        ring.setAttribute('cx', c[0].toFixed(1));
+        ring.setAttribute('cy', c[1].toFixed(1));
+        ring.setAttribute('r', '8');
+        svg.appendChild(ring);
+
+        const dot = document.createElementNS(ns, 'circle');
+        dot.setAttribute('class', 'office-dot');
+        dot.setAttribute('cx', c[0].toFixed(1));
+        dot.setAttribute('cy', c[1].toFixed(1));
+        dot.setAttribute('r', '5');
+        dot.setAttribute('data-code', code);
+        svg.appendChild(dot);
+      });
+
+    } catch (err) {
+      console.warn('Map error:', err);
+      document.getElementById('mexico-map').innerHTML = `
+        <text x="480" y="260" text-anchor="middle" fill="var(--text-muted)" font-size="16" font-family="inherit" font-weight="700">Cobertura en 11 estados</text>
+        <text x="480" y="295" text-anchor="middle" fill="var(--text-muted)" font-size="13" font-family="inherit">Aguascalientes · Chihuahua · Coahuila · Guanajuato · Jalisco</text>
+        <text x="480" y="320" text-anchor="middle" fill="var(--text-muted)" font-size="13" font-family="inherit">Nuevo León · Querétaro · Sinaloa · San Luis Potosí · Tamaulipas · Zacatecas</text>`;
+    }
+  }
+
+  const tooltip = document.getElementById('map-tooltip');
+  const ttName = document.getElementById('tt-name');
+  const ttStatus = document.getElementById('tt-status');
+  const mapContainer = document.getElementById('map-container');
+
+  function showTooltip(e, name, status) {
+    ttName.textContent = name;
+    ttStatus.textContent = status;
+    tooltip.hidden = false;
+    moveTooltip(e);
+  }
+  function moveTooltip(e) {
+    const rect = mapContainer.getBoundingClientRect();
+    tooltip.style.left = (e.clientX - rect.left) + 'px';
+    tooltip.style.top  = (e.clientY - rect.top)  + 'px';
+  }
+  function hideTooltip() { tooltip.hidden = true; }
+
+  function highlightOfficeCard(code) {
+    document.querySelectorAll('.office-card').forEach(card => {
+      card.classList.toggle('highlighted', card.dataset.state === code);
+    });
+  }
+  function unhighlightOfficeCards() {
+    document.querySelectorAll('.office-card.highlighted').forEach(c => c.classList.remove('highlighted'));
+  }
+
+  document.querySelectorAll('.office-card').forEach(card => {
+    card.addEventListener('mouseenter', () => {
+      const code = card.dataset.state || '';
+      document.querySelectorAll(`.state-path[data-code="${code}"]`)
+        .forEach(p => p.style.filter = 'drop-shadow(0 0 12px rgba(245,158,11,0.6))');
+    });
+    card.addEventListener('mouseleave', () => {
+      document.querySelectorAll('.state-path').forEach(p => p.style.filter = '');
+    });
+  });
+
+  initMap();
+</script>

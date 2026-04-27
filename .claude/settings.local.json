@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:qualitybolca.com)",
+      "WebFetch(domain:cdn.jsdelivr.net)",
+      "Bash(npm run *)"
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:qualitybolca.com)",
+      "Bash(npm install *)",
+      "Bash(npm run *)",
+      "Bash(file src/img/*.png)",
+      "Bash(python -c ' *)"
+    ]
+  }
+}
