@@ -382,7 +382,7 @@ const MX_PATH = "M 180 180 L 210 172 L 246 164 L 284 160 L 320 156 L 352 154 L 3
             <div class="tm__portrait-bg" style={`background: linear-gradient(135deg, ${teamColors[i]} 0%, #F5F7FB 100%)`}>
               <div class="tm__mono">{teamInitials[i]}</div>
               <img
-                src={`/team/${i+1}.jpg`}
+                src={`${import.meta.env.BASE_URL}team/${i+1}.jpg`}
                 alt=""
                 class="tm__photo"
                 onerror="this.style.display='none'"
